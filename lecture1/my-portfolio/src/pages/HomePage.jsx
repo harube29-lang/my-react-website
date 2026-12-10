@@ -10,10 +10,10 @@ import GitHubIcon from '@mui/icons-material/GitHub'
 import LinkedInIcon from '@mui/icons-material/LinkedIn'
 import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown'
 import profileImg from '../assets/profile.png'
-import thumbArchive  from '../assets/thumb_archive.png'
-import thumbParis    from '../assets/thumb_paris.png'
-import thumbNatuur   from '../assets/thumb_natuur.png'
-import thumbHospital from '../assets/thumb_hospital.png'
+import thumbArchive  from '../assets/hero_archive.webp'
+import thumbParis    from '../assets/hero_paris.webp'
+import thumbNatuur   from '../assets/hero_natuur.webp'
+import thumbHospital from '../assets/hero_uuh.webp'
 import thumbNetflix  from '../assets/thumb_netflix.jpg'
 import ContactSection from '../components/Contact/ContactSection'
 import { usePortfolio, CATEGORY_COLORS } from '../context/PortfolioContext'
@@ -24,11 +24,11 @@ const CATEGORY_COLORS_PROJECT = {
 }
 
 const HOME_PROJECTS = [
-  { id: 1, title: '아카이브 커피',       category: 'WEB DESIGN',     badge: '자체제작', thumbnail: thumbArchive  },
-  { id: 2, title: '파리크라상',          category: 'WEB DESIGN',     badge: '리디자인', thumbnail: thumbParis    },
-  { id: 3, title: '나뚜루',              category: 'WEB DESIGN',     badge: '리디자인', thumbnail: thumbNatuur   },
-  { id: 4, title: '울산대학교병원',      category: 'WEB DESIGN',     badge: '리디자인', thumbnail: thumbHospital },
-  { id: 5, title: '넷플릭스st OTT', category: 'AI VIBE CODING', badge: '자체제작', thumbnail: thumbNetflix  },
+  { id: 1, slug: 'archive-coffee', title: '아카이브 커피',       category: 'WEB DESIGN',     badge: '자체제작', thumbnail: thumbArchive  },
+  { id: 2, slug: 'paris-croissant', title: '파리크라상',          category: 'WEB DESIGN',     badge: '리디자인', thumbnail: thumbParis    },
+  { id: 3, slug: 'natuur', title: '나뚜루',              category: 'WEB DESIGN',     badge: '리디자인', thumbnail: thumbNatuur   },
+  { id: 4, slug: 'uuh', title: '울산대학교병원',      category: 'WEB DESIGN',     badge: '리디자인', thumbnail: thumbHospital },
+  { id: 5, slug: 'netflix-ott', title: '넷플릭스st OTT', category: 'AI VIBE CODING', badge: '자체제작', thumbnail: thumbNetflix  },
 ]
 
 /* ════════════════════════════════════════
@@ -571,7 +571,7 @@ const HomePage = () => {
             <Box
               key={p.id}
               component={Link}
-              to="/projects"
+              to={`/projects/${p.slug}`}
               sx={{
                 display: 'block',
                 position: 'relative',

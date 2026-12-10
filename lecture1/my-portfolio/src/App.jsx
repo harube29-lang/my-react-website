@@ -5,6 +5,7 @@ import ScrollToTop from './components/ScrollToTop'
 import HomePage from './pages/HomePage'
 import AboutPage from './pages/AboutPage'
 import ProjectsPage from './pages/ProjectsPage'
+import ProjectDetailPage from './pages/ProjectDetailPage'
 import { PortfolioProvider } from './context/PortfolioContext'
 import './App.css'
 
@@ -19,6 +20,7 @@ const App = () => {
             <Route path="/"         element={<HomePage />} />
             <Route path="/about"    element={<AboutPage />} />
             <Route path="/projects" element={<ProjectsPage />} />
+            <Route path="/projects/:slug" element={<ProjectDetailPage />} />
           </Routes>
         </Box>
       </Box>

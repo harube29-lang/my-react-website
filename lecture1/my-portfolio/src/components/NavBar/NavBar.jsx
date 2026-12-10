@@ -51,7 +51,7 @@ const NavBar = () => {
                     <ListItemButton
                       component={Link}
                       to={path}
-                      selected={location.pathname === path}
+                      selected={(path === '/' ? location.pathname === '/' : location.pathname.startsWith(path))}
                       onClick={() => setDrawerOpen(false)}
                       sx={{ '&.Mui-selected': { color: 'primary.main' } }}
                     >
@@ -70,10 +70,10 @@ const NavBar = () => {
                 component={Link}
                 to={path}
                 sx={{
-                  color: location.pathname === path ? 'primary.main' : 'text.primary',
-                  fontWeight: location.pathname === path ? 700 : 400,
-                  borderBottom: location.pathname === path ? '2px solid' : '2px solid transparent',
-                  borderColor: location.pathname === path ? 'primary.main' : 'transparent',
+                  color: (path === '/' ? location.pathname === '/' : location.pathname.startsWith(path)) ? 'primary.main' : 'text.primary',
+                  fontWeight: (path === '/' ? location.pathname === '/' : location.pathname.startsWith(path)) ? 700 : 400,
+                  borderBottom: (path === '/' ? location.pathname === '/' : location.pathname.startsWith(path)) ? '2px solid' : '2px solid transparent',
+                  borderColor: (path === '/' ? location.pathname === '/' : location.pathname.startsWith(path)) ? 'primary.main' : 'transparent',
                   borderRadius: 0,
                   px: 2,
                 }}
