@@ -1,9 +1,8 @@
-import { Link } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import Box from '@mui/material/Box'
 import Typography from '@mui/material/Typography'
-import ArrowForwardIcon from '@mui/icons-material/ArrowForward'
 
-import { PROJECTS, CATEGORY_STYLES, CATEGORY_ORDER } from '../data/projects'
+import { PROJECTS, CATEGORY_STYLES, CATEGORY_ORDER, CATEGORY_LABELS } from '../data/projects'
 
 /* ── 프로젝트 카드 — 카드 전체를 누르면 상세 페이지(/projects/:slug)로 이동 ── */
 const ProjectCard = ({ project }) => (
@@ -26,7 +25,6 @@ const ProjectCard = ({ project }) => (
         boxShadow: '0 16px 40px rgba(0,0,0,0.10)',
       },
       '&:hover .thumb-img': { transform: 'scale(1.03)' },
-      '&:hover .view-more': { color: 'primary.main', gap: 1 },
     }}
   >
     {/* 썸네일 */}
@@ -34,7 +32,8 @@ const ProjectCard = ({ project }) => (
       sx={{
         position: 'relative',
         width: '100%',
-        paddingTop: { xs: '58%', sm: '66%' },
+        /* 세로로 긴 4:5 — 카드 폭이 좁아도 썸네일이 크게 보이게 */
+        paddingTop: '125%',
         overflow: 'hidden',
         bgcolor: '#F3F4F6',
         flexShrink: 0,
@@ -50,15 +49,15 @@ const ProjectCard = ({ project }) => (
           position: 'absolute', inset: 0,
           width: '100%', height: '100%',
           objectFit: 'cover',
-          objectPosition: 'top',
+          objectPosition: 'center',
           transition: 'transform 0.4s ease',
         }}
       />
     </Box>
 
     {/* 텍스트 */}
-    <Box sx={{ p: { xs: 2.2, sm: 2.5, md: 3 }, display: 'flex', flexDirection: 'column', flex: 1 }}>
-      <Box sx={{ mb: { xs: 1.4, sm: 1.2 } }}>
+    <Box sx={{ px: 2, py: 1.8 }}>
+      {project.badge && (
         <Box
           sx={{
             display: 'inline-block',
@@ -72,46 +71,70 @@ const ProjectCard = ({ project }) => (
         >
           {project.badge}
         </Box>
-        <Typography
-          variant="subtitle1"
-          sx={{
-            fontWeight: 700,
-            fontSize: '1rem',
-            color: '#111827',
-            lineHeight: 1.35,
-            wordBreak: 'keep-all',
-          }}
-        >
-          {project.title}
-        </Typography>
-      </Box>
-
-      <Box
-        className="view-more"
-        sx={{
-          mt: 'auto',
-          pt: { xs: 0.5, sm: 1 },
-          display: 'inline-flex', alignItems: 'center', gap: 0.5,
-          fontSize: '0.82rem', fontWeight: 700, color: '#6B7280',
-          transition: 'color 0.2s ease, gap 0.2s ease',
-        }}
+      )}
+      <Typography
+        variant="subtitle1"
+        sx={{ fontWeight: 700, fontSize: '0.95rem', color: '#111827', lineHeight: 1.35, wordBreak: 'keep-all' }}
       >
-        자세히 보기 <ArrowForwardIcon sx={{ fontSize: '1rem' }} />
-      </Box>
+        {project.title}
+      </Typography>
     </Box>
   </Box>
 )
 
 /* ── 작업물 목록 페이지 ── */
+/* ── 카테고리 버튼 줄 — 전체 + 카테고리 순서대로 ── */
+const CategoryFilter = ({ selected, onSelect }) => (
+  <Box
+    role="tablist"
+    aria-label="카테고리"
+    sx={{ display: 'flex', flexWrap: 'wrap', gap: 1, mb: { xs: 5, md: 7 } }}
+  >
+    {[{ key: 'ALL', label: '전체' }, ...CATEGORY_ORDER.map(key => ({ key, label: CATEGORY_LABELS[key] }))].map(({ key, label }) => {
+      const active = selected === key
+      return (
+        <Box
+          key={key}
+          component="button"
+          type="button"
+          role="tab"
+          aria-selected={active}
+          onClick={() => onSelect(key)}
+          sx={{
+            px: 2.2, py: 1,
+            borderRadius: 999,
+            border: '1px solid',
+            borderColor: active ? 'primary.main' : '#E5E7EB',
+            bgcolor: active ? 'primary.main' : '#fff',
+            color: active ? '#fff' : '#4B5563',
+            fontSize: '0.9rem', fontWeight: 600, fontFamily: 'inherit',
+            cursor: 'pointer',
+            transition: 'all 0.2s ease',
+            '&:hover': { borderColor: 'primary.main', color: active ? '#fff' : 'primary.main' },
+          }}
+        >
+          {label}
+        </Box>
+      )
+    })}
+  </Box>
+)
+
 const ProjectsPage = () => {
-  const groupedProjects = CATEGORY_ORDER.reduce((acc, category) => {
+  /* 선택한 카테고리를 주소(?category=)에 남겨서 뒤로 가기 해도 유지 */
+  const [searchParams, setSearchParams] = useSearchParams()
+  const param = searchParams.get('category')
+  const selected = CATEGORY_ORDER.includes(param) ? param : 'ALL'
+  const handleSelect = key => setSearchParams(key === 'ALL' ? {} : { category: key }, { replace: true })
+
+  const groupedProjects = CATEGORY_ORDER.filter(c => selected === 'ALL' || c === selected).reduce((acc, category) => {
     const items = PROJECTS.filter(p => p.category === category)
     if (items.length) acc.push({ category, items })
     return acc
   }, [])
 
   return (
-    <Box sx={{ maxWidth: 1100, mx: 'auto', px: { xs: 2.5, sm: 4, md: 6 }, py: { xs: 6, sm: 8, md: 12 } }}>
+    <Box sx={{ maxWidth: 1680, mx: 'auto', px: { xs: 2.5, sm: 4, md: 6 }, py: { xs: 6, sm: 8, md: 12 } }}>
 
       {/* 헤더 */}
       <Typography
@@ -127,6 +150,8 @@ const ProjectsPage = () => {
       <Typography variant="body1" color="text.secondary" sx={{ mb: { xs: 6, md: 8 }, wordBreak: 'keep-all' }}>
         직접 기획하고 디자인한 작업물들을 소개합니다.
       </Typography>
+
+      <CategoryFilter selected={selected} onSelect={handleSelect} />
 
       {/* 카테고리별 섹션 */}
       {groupedProjects.map(({ category, items }, i) => {
@@ -152,12 +177,12 @@ const ProjectsPage = () => {
               <Box sx={{ flex: 1, height: '1px', bgcolor: '#F3F4F6' }} />
             </Box>
 
-            {/* 모바일 1열 / sm 이상 2열 그리드 */}
+            {/* 가로 정렬 — PC 한 줄에 5개, 화면이 좁으면 3·2·1개 */}
             <Box
               sx={{
                 display: 'grid',
-                gridTemplateColumns: { xs: '1fr', sm: 'repeat(2, 1fr)' },
-                gap: { xs: 2.5, sm: 3, md: 4 },
+                gridTemplateColumns: { xs: '1fr', sm: 'repeat(2, 1fr)', md: 'repeat(3, 1fr)', lg: 'repeat(5, 1fr)' },
+                gap: { xs: 2.5, md: 3 },
               }}
             >
               {items.map(project => (

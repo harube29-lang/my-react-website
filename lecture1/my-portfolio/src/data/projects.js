@@ -4,6 +4,7 @@ import thumbArvee    from '../assets/thumb_arvee.png'
 import detailArveeBody from '../assets/detail_arvee_body.webp'
 
 /* 파리크라상 — 파일 번호 순서대로 */
+import workParis0Overview  from '../assets/work_paris_0_overview.webp'
 import workParis1Home      from '../assets/work_paris_1_home.webp'
 import workParis2Brand     from '../assets/work_paris_2_brand.webp'
 import workParis3Product   from '../assets/work_paris_3_product.webp'
@@ -11,7 +12,7 @@ import workParis4Order     from '../assets/work_paris_4_order.webp'
 import workParis5Community from '../assets/work_paris_5_community.webp'
 
 import workHospitalRenewal from '../assets/work_hospital_renewal.webp'
-import workArchiveRenewal  from '../assets/work_archive_renewal.webp'
+import workArchiveFull     from '../assets/work_archive_full.webp'
 import workNatuurRenewal   from '../assets/work_natuur_renewal.webp'
 import workCotieRenewal    from '../assets/work_cotie_renewal.webp'
 
@@ -23,13 +24,42 @@ import heroCotie    from '../assets/hero_cotie.webp'
 import heroParis    from '../assets/hero_paris.webp'
 import heroArvee    from '../assets/hero_arvee.webp'
 
+/* 카드뉴스 */
+import cardTmt1 from '../assets/card_tmt_1.webp'
+import cardTmt2 from '../assets/card_tmt_2.webp'
+import cardTmt3 from '../assets/card_tmt_3.webp'
+import cardYangji1 from '../assets/card_yangji_1.webp'
+import cardYangji2 from '../assets/card_yangji_2.webp'
+import cardYangji3 from '../assets/card_yangji_3.webp'
+import cardYangji4 from '../assets/card_yangji_4.webp'
+import cardHealth1 from '../assets/card_health_1.webp'
+import cardHealth2 from '../assets/card_health_2.webp'
+import cardHealth3 from '../assets/card_health_3.webp'
+import cardHealth4 from '../assets/card_health_4.webp'
+
+/* 상세페이지 */
+import heroHani from '../assets/hero_hani.webp'
+import thumbHani from '../assets/thumb_hani.webp'
+import workHani from '../assets/work_hani.webp'
+
 /* ── 카테고리 스타일 ── */
 export const CATEGORY_STYLES = {
   'WEB DESIGN':     { color: '#6B7280', bg: 'rgba(107,114,128,0.08)' },
   'MOBILE DESIGN':  { color: '#0D9488', bg: 'rgba(13,148,136,0.08)' },
   'AI VIBE CODING': { color: '#7C3AED', bg: 'rgba(124,58,237,0.09)' },
+  'DETAIL PAGE':    { color: '#16A34A', bg: 'rgba(22,163,74,0.08)' },
+  'CARD NEWS':      { color: '#E11D48', bg: 'rgba(225,29,72,0.08)' },
 }
-export const CATEGORY_ORDER = ['WEB DESIGN', 'MOBILE DESIGN', 'AI VIBE CODING']
+export const CATEGORY_ORDER = ['WEB DESIGN', 'DETAIL PAGE', 'CARD NEWS', 'MOBILE DESIGN', 'AI VIBE CODING']
+
+/* 작업물 페이지 상단 카테고리 버튼 이름 */
+export const CATEGORY_LABELS = {
+  'WEB DESIGN':     '웹디자인',
+  'DETAIL PAGE':    '상세페이지',
+  'CARD NEWS':      '카드뉴스',
+  'MOBILE DESIGN':  '모바일디자인',
+  'AI VIBE CODING': '바이브 코딩',
+}
 
 /* ── 프로젝트 데이터
    slug        : 상세 페이지 주소 (/projects/:slug)
@@ -37,7 +67,8 @@ export const CATEGORY_ORDER = ['WEB DESIGN', 'MOBILE DESIGN', 'AI VIBE CODING']
    hero        : 상세 페이지 첫 화면 — 작업 파일 맨 위 부분을 그대로 / heroSize : 그 원본 크기 [w, h]
    detailImage : 상세 페이지 '작업과정' 영역에 표시
 ── */
-export const PROJECTS = [
+/* hidden: true 인 작업물은 사이트에서 잠시 숨김 (목록·상세·이전/다음 모두) */
+const ALL_PROJECTS = [
   {
     id: 1,
     slug: 'archive-coffee',
@@ -50,7 +81,7 @@ export const PROJECTS = [
     hero: heroArchive,
     heroSize: [1920, 1114],
     workImages: [
-      { src: workArchiveRenewal, size: [1600, 10416] },
+      { src: workArchiveFull, size: [1920, 12106] },
     ],
     siteUrl: '',
   },
@@ -66,6 +97,7 @@ export const PROJECTS = [
     hero: heroParis,
     heroSize: [1920, 1114],
     workImages: [
+      { src: workParis0Overview, size: [1920, 960] },
       { src: workParis1Home, size: [1920, 3907] },
       { src: workParis2Brand, size: [1920, 3900] },
       { src: workParis3Product, size: [1920, 5130] },
@@ -86,7 +118,7 @@ export const PROJECTS = [
     hero: heroNatuur,
     heroSize: [1920, 1114],
     workImages: [
-      { src: workNatuurRenewal, size: [1600, 8857] },
+      { src: workNatuurRenewal, size: [1920, 10265] },
     ],
     siteUrl: '',
   },
@@ -139,6 +171,7 @@ export const PROJECTS = [
   {
     id: 6,
     slug: 'arvee',
+    hidden: true,
     title: '아르베 (ARVÉE)',
     category: 'MOBILE DESIGN',
     badge: '자체제작',
@@ -152,6 +185,63 @@ export const PROJECTS = [
     detailImageSize: [845, 3570],
     siteUrl: '',
   },
+  {
+    id: 8,
+    slug: 'tmt-pizza',
+    title: '티엠티피자 시그니처 배너',
+    category: 'CARD NEWS',
+    thumbnail: cardTmt1,
+    workImages: [
+      { src: cardTmt1, size: [1080, 1350] },
+      { src: cardTmt2, size: [1080, 1350] },
+      { src: cardTmt3, size: [1080, 1350] },
+    ],
+    siteUrl: '',
+  },
+  {
+    id: 9,
+    slug: 'yangji-clinic',
+    title: '양지한의원 카드뉴스',
+    category: 'CARD NEWS',
+    thumbnail: cardYangji1,
+    workImages: [
+      { src: cardYangji1, size: [1080, 1080] },
+      { src: cardYangji2, size: [1080, 1080] },
+      { src: cardYangji3, size: [1080, 1080] },
+      { src: cardYangji4, size: [1080, 1080] },
+    ],
+    siteUrl: '',
+  },
+  {
+    id: 10,
+    slug: 'health-guide',
+    title: '환절기 건강관리백서',
+    category: 'CARD NEWS',
+    thumbnail: cardHealth1,
+    workImages: [
+      { src: cardHealth1, size: [1080, 1080] },
+      { src: cardHealth2, size: [1080, 1080] },
+      { src: cardHealth3, size: [1080, 1080] },
+      { src: cardHealth4, size: [1080, 1080] },
+    ],
+    siteUrl: '',
+  },
+  {
+    id: 11,
+    slug: 'hani-orchard',
+    title: '하니네 과수원',
+    category: 'DETAIL PAGE',
+    thumbnail: thumbHani,
+    hero: heroHani,
+    /* 900px 폭 디자인 — 선명하게 1600px 로 만들고 화면에는 원래 폭(900)으로 */
+    heroSize: [900, 595],
+    workImages: [
+      { src: workHani, size: [900, 7652] },
+    ],
+    siteUrl: '',
+  },
 ]
+
+export const PROJECTS = ALL_PROJECTS.filter(p => !p.hidden)
 
 export const getProjectBySlug = slug => PROJECTS.find(p => p.slug === slug)
