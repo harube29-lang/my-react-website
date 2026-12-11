@@ -62,7 +62,7 @@ export const BASIC_INFO = {
 export const DEFAULT_SECTIONS = [
   {
     id: 'dev-story',
-    title: '나의 개발 스토리',
+    title: '나의 디자인 스토리',
     showInHome: true,
     /* 홈 화면 About Me 에 보이는 문구 (없으면 content 첫 단락을 요약) */
     homeSummary:
@@ -73,7 +73,7 @@ export const DEFAULT_SECTIONS = [
   },
   {
     id: 'philosophy',
-    title: '개발 철학',
+    title: '디자인 철학',
     showInHome: true,
     content: [
       '미적 완성도를 중요하게 여기지만, 디자인 과정에서는 항상 유니버설 디자인 관점을 우선적으로 검토해 왔습니다. 특정한 시각적 표현보다 **다양한 사용자가 직관적으로 이해하고 접근할 수 있는 경험 설계**를 더 중요하게 생각합니다.',

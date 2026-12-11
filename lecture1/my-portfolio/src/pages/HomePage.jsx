@@ -437,16 +437,21 @@ const HomePage = () => {
       ══════════════════════════════════════ */}
       <Section id="about" bg="#FFFFFF">
 
-        {/* 헤더 + 프로필 카드 — 모바일도 웹처럼 글 왼쪽 · 사진 오른쪽 */}
-        <Box sx={{ display: 'flex', flexDirection: 'row',
-                   alignItems: { xs: 'flex-start', md: 'center' }, gap: { xs: 2, md: 10 }, mb: { xs: 5, md: 9 } }}>
-          <Box sx={{ flex: 1, minWidth: 0 }}>
+        {/* 헤더 + 프로필 카드 — 제목 옆에 사진, 모바일에선 스토리·철학을 아래 전체 폭으로 */}
+        <Box sx={{ display: 'grid',
+                   gridTemplateColumns: '1fr auto',
+                   gridTemplateAreas: { xs: '"head photo" "body body"', md: '"head photo" "body photo"' },
+                   alignItems: 'start', columnGap: { xs: 2, md: 10 }, mb: { xs: 5, md: 9 } }}>
+          <Box sx={{ gridArea: 'head', minWidth: 0, alignSelf: { xs: 'center', md: 'end' } }}>
             <Label>About Me</Label>
             <Typography variant="h2"
               sx={{ fontSize: { xs: '1.35rem', sm: '2rem', md: '2.25rem' }, mb: 1.5, wordBreak: 'keep-all' }}>
               안녕하세요,<br />{basicInfo.name}입니다.
             </Typography>
-            <Box sx={{ width: 40, height: 3, bgcolor: 'primary.main', borderRadius: 1, mb: 2.5 }} />
+            <Box sx={{ width: 40, height: 3, bgcolor: 'primary.main', borderRadius: 1, mb: { xs: 0, md: 2.5 } }} />
+          </Box>
+
+          <Box sx={{ gridArea: 'body', minWidth: 0, mt: { xs: 3.5, md: 0 } }}>
 
             {/* homeData.homeContent — showInHome 섹션 요약 (context 실시간 연동) */}
             {homeContent.map((sec, i) => (
@@ -458,7 +463,9 @@ const HomePage = () => {
                   </Typography>
                 )}
                 <Typography variant="body1"
-                  sx={{ color: 'text.secondary', lineHeight: 1.9, wordBreak: 'keep-all', whiteSpace: 'pre-line' }}>
+                  sx={{ color: 'text.secondary', fontSize: { xs: '0.9rem', md: '1rem' }, lineHeight: { xs: 1.8, md: 1.9 }, wordBreak: 'keep-all',
+                        /* 모바일은 줄바꿈 없이 자연스럽게 이어지게, PC는 지정한 줄바꿈 유지 */
+                        whiteSpace: { xs: 'normal', md: 'pre-line' } }}>
                   {sec.summary}
                 </Typography>
               </Box>
@@ -485,7 +492,7 @@ const HomePage = () => {
           </Box>
 
           {/* 프로필 카드 */}
-          <Box sx={{ flexShrink: 0, display: 'flex', justifyContent: 'flex-end' }}>
+          <Box sx={{ gridArea: 'photo', flexShrink: 0, display: 'flex', justifyContent: 'flex-end', alignSelf: 'center' }}>
             <Box sx={{ border: '1px solid #F3F4F6', borderRadius: 3, overflow: 'hidden', width: { xs: 112, sm: 160, md: 220 }, boxShadow: '0 4px 20px rgba(0,0,0,0.07)' }}>
               <Box component="img" src={profileImg} alt={`${basicInfo.name} 프로필`}
                 sx={{ width: '100%', aspectRatio: '1/1', objectFit: 'cover', display: 'block' }} />
