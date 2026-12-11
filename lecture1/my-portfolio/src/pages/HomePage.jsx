@@ -15,6 +15,7 @@ import thumbParis    from '../assets/hero_paris.webp'
 import thumbNatuur   from '../assets/hero_natuur.webp'
 import thumbHospital from '../assets/hero_uuh.webp'
 import thumbTmt      from '../assets/card_tmt_1.webp'
+import thumbHani     from '../assets/hero_hani.webp'
 import ContactSection from '../components/Contact/ContactSection'
 import { usePortfolio, CATEGORY_COLORS } from '../context/PortfolioContext'
 
@@ -22,6 +23,7 @@ const CATEGORY_COLORS_PROJECT = {
   'WEB DESIGN':     '#9CA3AF',
   'AI VIBE CODING': '#C4B5FD',
   'CARD NEWS':      '#FDA4AF',
+  'DETAIL PAGE':    '#86EFAC',
 }
 
 const HOME_PROJECTS = [
@@ -29,6 +31,7 @@ const HOME_PROJECTS = [
   { id: 2, slug: 'paris-croissant', title: '파리크라상',          category: 'WEB DESIGN',     badge: '리디자인', thumbnail: thumbParis    },
   { id: 3, slug: 'natuur', title: '나뚜루',              category: 'WEB DESIGN',     badge: '리디자인', thumbnail: thumbNatuur   },
   { id: 4, slug: 'uuh', title: '울산대학교병원',      category: 'WEB DESIGN',     badge: '리디자인', thumbnail: thumbHospital },
+  { id: 6, slug: 'hani-orchard', title: '하니네 과수원', category: 'DETAIL PAGE', thumbnail: thumbHani },
   { id: 5, slug: 'tmt-pizza', title: '티엠티피자 시그니처 배너', category: 'CARD NEWS', thumbnail: thumbTmt },
 ]
 
