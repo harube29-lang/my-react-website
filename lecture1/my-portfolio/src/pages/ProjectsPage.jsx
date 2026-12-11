@@ -32,8 +32,8 @@ const ProjectCard = ({ project }) => (
       sx={{
         position: 'relative',
         width: '100%',
-        /* 세로로 긴 4:5 — 카드 폭이 좁아도 썸네일이 크게 보이게 */
-        paddingTop: '125%',
+        /* 기본은 세로로 긴 4:5, 배너처럼 thumbSize 가 있으면 그 비율 그대로 */
+        paddingTop: project.thumbSize ? `${(project.thumbSize[1] / project.thumbSize[0]) * 100}%` : '125%',
         overflow: 'hidden',
         bgcolor: '#F3F4F6',
         flexShrink: 0,
@@ -56,7 +56,7 @@ const ProjectCard = ({ project }) => (
     </Box>
 
     {/* 텍스트 */}
-    <Box sx={{ px: 2, py: 1.8 }}>
+    <Box sx={{ px: { xs: 1.5, md: 2 }, py: { xs: 1.2, md: 1.8 } }}>
       {project.badge && (
         <Box
           sx={{
@@ -74,7 +74,7 @@ const ProjectCard = ({ project }) => (
       )}
       <Typography
         variant="subtitle1"
-        sx={{ fontWeight: 700, fontSize: '0.95rem', color: '#111827', lineHeight: 1.35, wordBreak: 'keep-all' }}
+        sx={{ fontWeight: 700, fontSize: { xs: '0.82rem', md: '0.95rem' }, color: '#111827', lineHeight: 1.35, wordBreak: 'keep-all' }}
       >
         {project.title}
       </Typography>
@@ -91,7 +91,7 @@ const CategoryFilter = ({ selected, onSelect }) => (
   <Box
     role="tablist"
     aria-label="카테고리"
-    sx={{ display: 'flex', flexWrap: 'wrap', gap: 1, mb: { xs: 5, md: 7 } }}
+    sx={{ display: 'flex', flexWrap: 'wrap', gap: 1, mb: { xs: 4, md: 7 } }}
   >
     {[{ key: 'ALL', label: '전체' }, ...ACTIVE_CATEGORIES.map(key => ({ key, label: CATEGORY_LABELS[key] }))].map(({ key, label }) => {
       const active = selected === key
@@ -104,13 +104,13 @@ const CategoryFilter = ({ selected, onSelect }) => (
           aria-selected={active}
           onClick={() => onSelect(key)}
           sx={{
-            px: 2.2, py: 1,
+            px: { xs: 1.6, md: 2.2 }, py: { xs: 0.7, md: 1 },
             borderRadius: 999,
             border: '1px solid',
             borderColor: active ? 'primary.main' : '#E5E7EB',
             bgcolor: active ? 'primary.main' : '#fff',
             color: active ? '#fff' : '#4B5563',
-            fontSize: '0.9rem', fontWeight: 600, fontFamily: 'inherit',
+            fontSize: { xs: '0.8rem', md: '0.9rem' }, fontWeight: 600, fontFamily: 'inherit',
             cursor: 'pointer',
             transition: 'all 0.2s ease',
             '&:hover': { borderColor: 'primary.main', color: active ? '#fff' : 'primary.main' },
@@ -180,12 +180,14 @@ const ProjectsPage = () => {
               <Box sx={{ flex: 1, height: '1px', bgcolor: '#F3F4F6' }} />
             </Box>
 
-            {/* 가로 정렬 — PC 한 줄에 5개, 화면이 좁으면 3·2·1개 */}
+            {/* 가로 정렬 — PC 한 줄에 5개, 화면이 좁아도 최소 2개씩 (배너는 가로로 길어서 2개씩) */}
             <Box
               sx={{
                 display: 'grid',
-                gridTemplateColumns: { xs: '1fr', sm: 'repeat(2, 1fr)', md: 'repeat(3, 1fr)', lg: 'repeat(5, 1fr)' },
-                gap: { xs: 2.5, md: 3 },
+                gridTemplateColumns: category === 'BANNER'
+                  ? { xs: '1fr', sm: 'repeat(2, 1fr)' }
+                  : { xs: 'repeat(2, 1fr)', md: 'repeat(3, 1fr)', lg: 'repeat(5, 1fr)' },
+                gap: { xs: 1.5, md: 3 },
               }}
             >
               {items.map(project => (

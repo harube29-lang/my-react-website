@@ -26,6 +26,8 @@ import heroArvee    from '../assets/hero_arvee.webp'
 
 /* 카드뉴스 */
 import cardTmt1 from '../assets/card_tmt_1.webp'
+import bannerBungeo from '../assets/banner_bungeo.webp'
+import bannerJeju from '../assets/banner_jeju.webp'
 import cardTmt2 from '../assets/card_tmt_2.webp'
 import cardTmt3 from '../assets/card_tmt_3.webp'
 import cardYangji1 from '../assets/card_yangji_1.webp'
@@ -49,14 +51,16 @@ export const CATEGORY_STYLES = {
   'AI VIBE CODING': { color: '#7C3AED', bg: 'rgba(124,58,237,0.09)' },
   'DETAIL PAGE':    { color: '#16A34A', bg: 'rgba(22,163,74,0.08)' },
   'CARD NEWS':      { color: '#E11D48', bg: 'rgba(225,29,72,0.08)' },
+  'BANNER':         { color: '#B45309', bg: 'rgba(180,83,9,0.08)' },
 }
-export const CATEGORY_ORDER = ['WEB DESIGN', 'DETAIL PAGE', 'CARD NEWS', 'MOBILE DESIGN', 'AI VIBE CODING']
+export const CATEGORY_ORDER = ['WEB DESIGN', 'DETAIL PAGE', 'CARD NEWS', 'BANNER', 'MOBILE DESIGN', 'AI VIBE CODING']
 
 /* 작업물 페이지 상단 카테고리 버튼 이름 */
 export const CATEGORY_LABELS = {
   'WEB DESIGN':     '웹디자인',
   'DETAIL PAGE':    '상세페이지',
   'CARD NEWS':      '카드뉴스',
+  'BANNER':         '배너',
   'MOBILE DESIGN':  '모바일디자인',
   'AI VIBE CODING': '바이브 코딩',
 }
@@ -237,6 +241,31 @@ const ALL_PROJECTS = [
     heroSize: [900, 595],
     workImages: [
       { src: workHani, size: [900, 7652] },
+    ],
+    siteUrl: '',
+  },
+  {
+    id: 12,
+    slug: 'bungeo-banner',
+    title: '붕어빵 배너',
+    category: 'BANNER',
+    thumbnail: bannerBungeo,
+    /* 배너는 여백 없이 배너 비율 그대로 썸네일 */
+    thumbSize: [1920, 650],
+    workImages: [
+      { src: bannerBungeo, size: [1920, 650] },
+    ],
+    siteUrl: '',
+  },
+  {
+    id: 13,
+    slug: 'jeju-tangerine-banner',
+    title: '제주감귤 배너',
+    category: 'BANNER',
+    thumbnail: bannerJeju,
+    thumbSize: [1920, 650],
+    workImages: [
+      { src: bannerJeju, size: [1920, 650] },
     ],
     siteUrl: '',
   },

@@ -94,6 +94,12 @@ export const DEFAULT_SECTIONS = [
     showInHome: false,
     groups: [
       {
+        label: '교육',
+        items: [
+          { year: '2026.02 – 2026.07', text: 'SBS아카데미 웹디자인 개발 양성과정 수료' },
+        ],
+      },
+      {
         label: '수상',
         items: [
           { year: '2013', text: 'D2B 디자인 페어 공모전 입선' },

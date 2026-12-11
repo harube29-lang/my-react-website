@@ -14,13 +14,14 @@ import thumbArchive  from '../assets/hero_archive.webp'
 import thumbParis    from '../assets/hero_paris.webp'
 import thumbNatuur   from '../assets/hero_natuur.webp'
 import thumbHospital from '../assets/hero_uuh.webp'
-import thumbNetflix  from '../assets/thumb_netflix.jpg'
+import thumbTmt      from '../assets/card_tmt_1.webp'
 import ContactSection from '../components/Contact/ContactSection'
 import { usePortfolio, CATEGORY_COLORS } from '../context/PortfolioContext'
 
 const CATEGORY_COLORS_PROJECT = {
   'WEB DESIGN':     '#9CA3AF',
   'AI VIBE CODING': '#C4B5FD',
+  'CARD NEWS':      '#FDA4AF',
 }
 
 const HOME_PROJECTS = [
@@ -28,7 +29,7 @@ const HOME_PROJECTS = [
   { id: 2, slug: 'paris-croissant', title: '파리크라상',          category: 'WEB DESIGN',     badge: '리디자인', thumbnail: thumbParis    },
   { id: 3, slug: 'natuur', title: '나뚜루',              category: 'WEB DESIGN',     badge: '리디자인', thumbnail: thumbNatuur   },
   { id: 4, slug: 'uuh', title: '울산대학교병원',      category: 'WEB DESIGN',     badge: '리디자인', thumbnail: thumbHospital },
-  { id: 5, slug: 'netflix-ott', title: '넷플릭스st OTT', category: 'AI VIBE CODING', badge: '자체제작', thumbnail: thumbNetflix  },
+  { id: 5, slug: 'tmt-pizza', title: '티엠티피자 시그니처 배너', category: 'CARD NEWS', thumbnail: thumbTmt },
 ]
 
 /* ════════════════════════════════════════
@@ -76,7 +77,7 @@ const HomeSkillCard = memo(({ skill }) => {
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 1.5,
-            p: { xs: 3, md: 3.5 }, borderRadius: 3,
+            p: { xs: 2, md: 3.5 }, borderRadius: 3,
             bgcolor: hovered ? alpha(color, 0.06) : '#FFFFFF', cursor: 'default',
             transform: hovered ? 'translateY(-6px)' : 'translateY(0)',
             boxShadow: hovered ? `0 10px 30px ${alpha(color, 0.16)}` : '0 2px 8px rgba(0,0,0,0.04)',
@@ -111,7 +112,7 @@ const HomeSkillCard = memo(({ skill }) => {
 const Section = ({ id, bg, children }) => (
   <Box id={id} component="section"
     sx={{ backgroundColor: bg || 'background.default',
-          py: { xs: 10, sm: 14, md: 18 }, px: { xs: 3, sm: 5, md: 8 } }}>
+          py: { xs: 6, sm: 10, md: 18 }, px: { xs: 2.5, sm: 5, md: 8 } }}>
     <Box sx={{ maxWidth: 1200, mx: 'auto' }}>{children}</Box>
   </Box>
 )
@@ -152,8 +153,8 @@ const HomePage = () => {
           flexDirection: 'column',
           justifyContent: 'center',
           overflow: 'hidden',
-          pt: { xs: 10, sm: 12, md: 16 },
-          pb: { xs: 8,  sm: 10, md: 14 },
+          pt: { xs: 7, sm: 12, md: 16 },
+          pb: { xs: 6,  sm: 10, md: 14 },
         }}
       >
 
@@ -323,21 +324,21 @@ const HomePage = () => {
               {/* 주요 + 보조 버튼 */}
               <Box sx={{
                 display: 'flex',
-                flexDirection: { xs: 'column', sm: 'row' },
+                flexDirection: 'row',
                 justifyContent: 'center',
-                gap: { xs: 1.5, sm: 2, md: 2.5 },
-                width: { xs: '100%', sm: 'auto' },
+                gap: { xs: 1, sm: 2, md: 2.5 },
+                width: 'auto',
               }}>
                 <Button
                   component={Link} to="/projects"
                   variant="contained" color="primary"
                   sx={{
-                    width: { xs: '100%', sm: 'auto' },
-                    px: { xs: 3, sm: 3.5, md: 4.5 },
-                    py: { xs: 1.6, md: 1.35 },
+                    width: 'auto',
+                    px: { xs: 2.2, sm: 3.5, md: 4.5 },
+                    py: { xs: 1, md: 1.35 },
                     minHeight: 44,
                     fontFamily: '"Pretendard", sans-serif',
-                    fontWeight: 700, fontSize: { xs: '0.9rem', md: '0.92rem' },
+                    fontWeight: 700, fontSize: { xs: '0.82rem', md: '0.92rem' },
                     boxShadow: '0 4px 18px rgba(255,122,0,0.3)',
                     transition: 'all 0.28s cubic-bezier(.34,1.56,.64,1)',
                     willChange: 'transform',
@@ -353,12 +354,12 @@ const HomePage = () => {
                   onClick={() => window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' })}
                   variant="outlined" color="primary"
                   sx={{
-                    width: { xs: '100%', sm: 'auto' },
-                    px: { xs: 3, sm: 3.5, md: 4.5 },
-                    py: { xs: 1.6, md: 1.35 },
+                    width: 'auto',
+                    px: { xs: 2.2, sm: 3.5, md: 4.5 },
+                    py: { xs: 1, md: 1.35 },
                     minHeight: 44,
                     fontFamily: '"Pretendard", sans-serif',
-                    fontWeight: 600, fontSize: { xs: '0.9rem', md: '0.92rem' },
+                    fontWeight: 600, fontSize: { xs: '0.82rem', md: '0.92rem' },
                     borderWidth: '1.5px',
                     transition: 'all 0.28s cubic-bezier(.34,1.56,.64,1)',
                     willChange: 'transform',
@@ -436,13 +437,13 @@ const HomePage = () => {
       ══════════════════════════════════════ */}
       <Section id="about" bg="#FFFFFF">
 
-        {/* 헤더 + 프로필 카드 */}
-        <Box sx={{ display: 'flex', flexDirection: { xs: 'column', md: 'row' },
-                   alignItems: { xs: 'flex-start', md: 'center' }, gap: { xs: 5, md: 10 }, mb: { xs: 7, md: 9 } }}>
-          <Box sx={{ flex: 1, minWidth: 0, order: { xs: 2, md: 1 } }}>
+        {/* 헤더 + 프로필 카드 — 모바일도 웹처럼 글 왼쪽 · 사진 오른쪽 */}
+        <Box sx={{ display: 'flex', flexDirection: 'row',
+                   alignItems: { xs: 'flex-start', md: 'center' }, gap: { xs: 2, md: 10 }, mb: { xs: 5, md: 9 } }}>
+          <Box sx={{ flex: 1, minWidth: 0 }}>
             <Label>About Me</Label>
             <Typography variant="h2"
-              sx={{ fontSize: { xs: '1.6rem', sm: '2rem', md: '2.25rem' }, mb: 1.5, wordBreak: 'keep-all' }}>
+              sx={{ fontSize: { xs: '1.35rem', sm: '2rem', md: '2.25rem' }, mb: 1.5, wordBreak: 'keep-all' }}>
               안녕하세요,<br />{basicInfo.name}입니다.
             </Typography>
             <Box sx={{ width: 40, height: 3, bgcolor: 'primary.main', borderRadius: 1, mb: 2.5 }} />
@@ -484,15 +485,15 @@ const HomePage = () => {
           </Box>
 
           {/* 프로필 카드 */}
-          <Box sx={{ flexShrink: 0, display: 'flex', justifyContent: { xs: 'center', md: 'flex-end' }, alignSelf: { xs: 'center', md: 'auto' }, order: { xs: 1, md: 2 } }}>
-            <Box sx={{ border: '1px solid #F3F4F6', borderRadius: 3, overflow: 'hidden', width: { xs: 180, md: 220 }, boxShadow: '0 4px 20px rgba(0,0,0,0.07)' }}>
+          <Box sx={{ flexShrink: 0, display: 'flex', justifyContent: 'flex-end' }}>
+            <Box sx={{ border: '1px solid #F3F4F6', borderRadius: 3, overflow: 'hidden', width: { xs: 112, sm: 160, md: 220 }, boxShadow: '0 4px 20px rgba(0,0,0,0.07)' }}>
               <Box component="img" src={profileImg} alt={`${basicInfo.name} 프로필`}
                 sx={{ width: '100%', aspectRatio: '1/1', objectFit: 'cover', display: 'block' }} />
-              <Box sx={{ p: 2, bgcolor: '#FAFAFA' }}>
+              <Box sx={{ p: { xs: 1.2, md: 2 }, bgcolor: '#FAFAFA' }}>
                 <Typography sx={{ fontWeight: 700, fontSize: '0.9rem', color: '#111827' }}>
                   {basicInfo.name}
                 </Typography>
-                <Typography sx={{ color: '#6B7280', fontSize: '0.78rem', mt: 0.3 }}>
+                <Typography sx={{ color: '#6B7280', fontSize: { xs: '0.7rem', md: '0.78rem' }, mt: 0.3, whiteSpace: 'nowrap' }}>
                   {basicInfo.role}
                 </Typography>
                 <Box sx={{ width: 24, height: '1px', bgcolor: '#E5E7EB', my: 1.2 }} />
@@ -516,11 +517,11 @@ const HomePage = () => {
       ══════════════════════════════════════ */}
       <Section id="skills" bg="#F9FAFB">
         <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end',
-                   mb: { xs: 5, md: 7 }, flexWrap: 'wrap', gap: 3 }}>
+                   mb: { xs: 3, md: 7 }, flexWrap: 'wrap', gap: 2 }}>
           <Box>
             <Label>Skills</Label>
             <Typography variant="h2"
-              sx={{ fontSize: { xs: '1.6rem', sm: '2rem', md: '2.25rem' }, wordBreak: 'keep-all' }}>
+              sx={{ fontSize: { xs: '1.35rem', sm: '2rem', md: '2.25rem' }, wordBreak: 'keep-all' }}>
               주요 기술
             </Typography>
             <Box sx={{ width: 40, height: 3, bgcolor: 'primary.main', borderRadius: 1, mt: 1.5 }} />
@@ -545,11 +546,11 @@ const HomePage = () => {
       ══════════════════════════════════════ */}
       <Section id="projects" bg="#FFFFFF">
         <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end',
-                   mb: { xs: 5, md: 7 }, flexWrap: 'wrap', gap: 3 }}>
+                   mb: { xs: 3, md: 7 }, flexWrap: 'wrap', gap: 2 }}>
           <Box>
             <Label>Portfolio</Label>
             <Typography variant="h2"
-              sx={{ fontSize: { xs: '1.6rem', sm: '2rem', md: '2.25rem' }, wordBreak: 'keep-all' }}>
+              sx={{ fontSize: { xs: '1.35rem', sm: '2rem', md: '2.25rem' }, wordBreak: 'keep-all' }}>
               포트폴리오
             </Typography>
             <Box sx={{ width: 40, height: 3, bgcolor: 'primary.main', borderRadius: 1, mt: 1.5 }} />
@@ -563,8 +564,8 @@ const HomePage = () => {
         <Box
           sx={{
             display: 'grid',
-            gridTemplateColumns: { xs: '1fr', sm: 'repeat(2, 1fr)' },
-            gap: { xs: 2, md: 3 },
+            gridTemplateColumns: 'repeat(2, 1fr)',
+            gap: { xs: 1.2, md: 3 },
           }}
         >
           {HOME_PROJECTS.map(p => (
@@ -606,29 +607,30 @@ const HomePage = () => {
                   display: 'flex', flexDirection: 'column',
                   alignItems: { xs: 'flex-start', sm: 'center' },
                   justifyContent: { xs: 'flex-end', sm: 'center' },
-                  p: { xs: 2, sm: 0 },
+                  p: { xs: 1.2, sm: 0 },
                   opacity: { xs: 1, sm: 0 },
                   transition: 'opacity 0.3s ease',
                 }}
               >
                 <Typography
                   sx={{
+                    display: { xs: 'none', sm: 'block' },
                     color: CATEGORY_COLORS_PROJECT[p.category], fontSize: '0.66rem', fontWeight: 700,
                     letterSpacing: '0.14em', textTransform: 'uppercase', mb: 0.8,
                   }}
                 >
                   {p.category}
                 </Typography>
-                <Box
+                {p.badge && <Box
                   sx={{
                     px: 1.4, py: 0.4, borderRadius: 1,
                     bgcolor: 'rgba(255,122,0,0.85)',
-                    color: '#fff', fontSize: '0.68rem', fontWeight: 700, mb: 1,
+                    color: '#fff', fontSize: { xs: '0.6rem', sm: '0.68rem' }, fontWeight: 700, mb: { xs: 0.6, sm: 1 },
                   }}
                 >
                   {p.badge}
-                </Box>
-                <Typography sx={{ color: '#fff', fontWeight: 700, fontSize: '1rem' }}>
+                </Box>}
+                <Typography sx={{ color: '#fff', fontWeight: 700, fontSize: { xs: '0.78rem', sm: '1rem' }, lineHeight: 1.3, wordBreak: 'keep-all' }}>
                   {p.title}
                 </Typography>
               </Box>

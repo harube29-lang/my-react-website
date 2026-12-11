@@ -80,7 +80,7 @@ const AwardsList = memo(({ groups }) => (
         <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1.75 }}>
           {group.items.map((item, i) => (
             <Box key={i} sx={{ display: 'flex', gap: 2, alignItems: 'baseline' }}>
-              <Typography sx={{ fontSize: '0.85rem', fontWeight: 700, color: '#111827', minWidth: 40, fontVariantNumeric: 'tabular-nums' }}>
+              <Typography sx={{ fontSize: '0.85rem', fontWeight: 700, color: '#111827', minWidth: 40, whiteSpace: 'nowrap', flexShrink: 0, fontVariantNumeric: 'tabular-nums' }}>
                 {item.year}
               </Typography>
               <Typography sx={{ color: '#374151', fontSize: { xs: '0.88rem', md: '0.95rem' }, lineHeight: 1.7, wordBreak: 'keep-all' }}>
@@ -292,33 +292,39 @@ const AboutPage = () => {
             'repeating-linear-gradient(90deg, rgba(255,122,0,0.12) 0 1px, transparent 1px 100%)',
           ].join(', '),
           backgroundSize: '36px 36px',
-          py: { xs: 11, md: 15 },
-          px: { xs: 4, sm: 6, md: 10 },
+          py: { xs: 6, md: 15 },
+          px: { xs: 2.5, sm: 6, md: 10 },
         }}
       >
         <Box
           sx={{
             maxWidth: 1100, mx: 'auto',
-            display: 'flex',
-            flexDirection: { xs: 'column', md: 'row' },
-            alignItems: { xs: 'flex-start', md: 'center' },
-            gap: { xs: 8, md: 8 },
+            /* 모바일도 웹처럼 이름 옆에 사진 — 소개·이력은 모바일에선 아래 전체 폭 */
+            display: 'grid',
+            gridTemplateColumns: { xs: '1fr auto', md: '3fr 2fr' },
+            gridTemplateAreas: { xs: '"head photo" "body body"', md: '"head photo" "body photo"' },
+            alignItems: 'start',
+            columnGap: { xs: 2, md: 8 },
           }}
         >
-          {/* ── 좌측 60% ── */}
-          <Box sx={{ flex: 3, minWidth: 0, order: { xs: 2, md: 1 } }}>
+          {/* ── 좌측 상단: 이름 ── */}
+          <Box sx={{ gridArea: 'head', minWidth: 0, alignSelf: { xs: 'center', md: 'end' } }}>
             <Typography variant="caption"
               sx={{ color: '#FF7A00', fontWeight: 700, letterSpacing: '0.16em', textTransform: 'uppercase', fontSize: '0.72rem', display: 'block', mb: 2.5 }}>
               About Me
             </Typography>
             <Typography variant="h1"
-              sx={{ color: '#111827', fontSize: { xs: '2.8rem', sm: '3.5rem', md: '4.2rem' }, fontWeight: 800, lineHeight: 1, letterSpacing: '-0.04em', mb: 1.5 }}>
+              sx={{ color: '#111827', fontSize: { xs: '2rem', sm: '3.5rem', md: '4.2rem' }, fontWeight: 800, lineHeight: 1, letterSpacing: '-0.04em', mb: 1.5 }}>
               {BASIC_INFO.name}
             </Typography>
             <Typography sx={{ color: '#FF7A00', fontSize: { xs: '0.92rem', md: '1rem' }, fontWeight: 600, mb: 3.5, letterSpacing: '-0.01em' }}>
               {BASIC_INFO.role}
             </Typography>
-            <Box sx={{ width: 36, height: '2px', bgcolor: '#FF7A00', borderRadius: 1, mb: 4 }} aria-hidden="true" />
+            <Box sx={{ width: 36, height: '2px', bgcolor: '#FF7A00', borderRadius: 1, mb: { xs: 0, md: 4 } }} aria-hidden="true" />
+          </Box>
+
+          {/* ── 좌측 하단: 소개 · 뱃지 · 이력 ── */}
+          <Box sx={{ gridArea: 'body', minWidth: 0, mt: { xs: 4, md: 0 } }}>
 
             {/* 자기소개 */}
             <Typography sx={{ color: '#374151', fontSize: { xs: '0.88rem', md: '0.975rem' }, lineHeight: 1.9, mb: 4, wordBreak: 'keep-all', letterSpacing: '-0.005em' }}>
@@ -364,14 +370,13 @@ const AboutPage = () => {
           {/* ── 우측 40% — 비주얼 영역 ── */}
           <Box
             sx={{
-              flex: 2,
+              gridArea: 'photo',
               position: 'relative',
               display: 'flex',
               justifyContent: 'center',
               alignItems: 'center',
-              alignSelf: { xs: 'center', md: 'stretch' },
-              minHeight: { xs: 300, md: 400 },
-              order: { xs: 1, md: 2 },
+              alignSelf: { xs: 'center', md: 'center' },
+              minHeight: { xs: 0, md: 400 },
             }}
           >
             {/* 배경 대형 타이포그래피 */}
@@ -383,7 +388,7 @@ const AboutPage = () => {
                 left: '50%',
                 transform: 'translate(-50%, -50%)',
                 fontFamily: '"Archivo Black", sans-serif',
-                fontSize: { xs: '4.8rem', md: '6.5rem' },
+                fontSize: { xs: '2rem', md: '6.5rem' },
                 fontWeight: 900,
                 color: '#FF7A00',
                 opacity: 0.07,
@@ -404,8 +409,8 @@ const AboutPage = () => {
               sx={{
                 position: 'relative',
                 zIndex: 1,
-                width: { xs: 221, sm: 272, md: 323 },
-                height: { xs: 272, sm: 340, md: 408 },
+                width: { xs: 112, sm: 200, md: 323 },
+                height: { xs: 138, sm: 250, md: 408 },
                 borderRadius: '16px',
                 overflow: 'hidden',
                 border: '2px solid rgba(255,122,0,0.18)',
@@ -431,17 +436,17 @@ const AboutPage = () => {
 
       {/* ── 2. 핵심 강점 ── */}
       <Box component="section" aria-labelledby="strengths-heading"
-        sx={{ bgcolor: '#FAFAFA', py: { xs: 9, md: 13 }, px: { xs: 4, sm: 6, md: 10 } }}>
+        sx={{ bgcolor: '#FAFAFA', py: { xs: 6, md: 13 }, px: { xs: 2.5, sm: 6, md: 10 } }}>
         <Box sx={{ maxWidth: 1100, mx: 'auto' }}>
           <Typography variant="caption" sx={{ color: '#FF7A00', fontWeight: 700, letterSpacing: '0.16em', textTransform: 'uppercase', fontSize: '0.72rem', display: 'block', mb: 1.5 }}>
             Core Strengths
           </Typography>
           <Typography id="strengths-heading" variant="h2"
-            sx={{ fontSize: { xs: '1.35rem', md: '1.65rem' }, color: '#111827', fontWeight: 700, letterSpacing: '-0.03em', mb: 1 }}>
+            sx={{ fontSize: { xs: '1.2rem', md: '1.65rem' }, color: '#111827', fontWeight: 700, letterSpacing: '-0.03em', mb: 1 }}>
             나의 핵심 강점
           </Typography>
-          <Box sx={{ width: 32, height: '2px', bgcolor: '#FF7A00', borderRadius: 1, mb: { xs: 7, md: 9 } }} aria-hidden="true" />
-          <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: 'repeat(3, 1fr)' }, gap: { xs: 7, md: 10 } }}>
+          <Box sx={{ width: 32, height: '2px', bgcolor: '#FF7A00', borderRadius: 1, mb: { xs: 4, md: 9 } }} aria-hidden="true" />
+          <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: 'repeat(3, 1fr)' }, gap: { xs: 4, md: 10 } }}>
             {strengths.map((s, i) => <StrengthItem key={i} icon={s.icon} title={s.title} desc={s.desc} />)}
           </Box>
         </Box>
@@ -452,23 +457,23 @@ const AboutPage = () => {
         ref={skillsRef}
         component="section"
         aria-labelledby="skills-heading"
-        sx={{ bgcolor: '#FFFFFF', py: { xs: 9, md: 13 }, px: { xs: 4, sm: 6, md: 10 } }}
+        sx={{ bgcolor: '#FFFFFF', py: { xs: 6, md: 13 }, px: { xs: 2.5, sm: 6, md: 10 } }}
       >
         <Box sx={{ maxWidth: 1100, mx: 'auto' }}>
           <Typography variant="caption" sx={{ color: '#FF7A00', fontWeight: 700, letterSpacing: '0.16em', textTransform: 'uppercase', fontSize: '0.72rem', display: 'block', mb: 1.5 }}>
             Skills
           </Typography>
           <Typography id="skills-heading" variant="h2"
-            sx={{ fontSize: { xs: '1.35rem', md: '1.65rem' }, color: '#111827', fontWeight: 700, letterSpacing: '-0.03em', mb: 1 }}>
+            sx={{ fontSize: { xs: '1.2rem', md: '1.65rem' }, color: '#111827', fontWeight: 700, letterSpacing: '-0.03em', mb: 1 }}>
             기술 스택
           </Typography>
           <Box sx={{ width: 32, height: '2px', bgcolor: '#FF7A00', borderRadius: 1, mb: 0.5 }} aria-hidden="true" />
-          <Typography variant="body2" color="text.disabled" sx={{ mb: { xs: 7, md: 8 }, fontSize: '0.78rem' }}>
+          <Typography variant="body2" color="text.disabled" sx={{ mb: { xs: 4, md: 8 }, fontSize: '0.78rem' }}>
             ✏️ 퍼센트 옆 편집 아이콘을 눌러 숙련도를 조정할 수 있어요 · 홈 탭 주요 스킬에 실시간 반영됩니다
           </Typography>
 
           {/* 카테고리별 그룹 */}
-          <Box sx={{ display: 'flex', flexDirection: 'column', gap: { xs: 6, md: 7 } }}>
+          <Box sx={{ display: 'flex', flexDirection: 'column', gap: { xs: 4, md: 7 } }}>
             {groupedSkills.map(({ category, items }) => {
               const color = CATEGORY_COLORS[category]
               return (
@@ -610,16 +615,16 @@ const AboutPage = () => {
 
       {/* ── 4. 이야기 탭 섹션 ── */}
       <Box component="section" aria-labelledby="story-heading"
-        sx={{ bgcolor: '#FAFAFA', py: { xs: 9, md: 13 }, px: { xs: 4, sm: 6, md: 10 } }}>
+        sx={{ bgcolor: '#FAFAFA', py: { xs: 6, md: 13 }, px: { xs: 2.5, sm: 6, md: 10 } }}>
         <Box sx={{ maxWidth: 1100, mx: 'auto' }}>
           <Typography variant="caption" sx={{ color: '#FF7A00', fontWeight: 700, letterSpacing: '0.16em', textTransform: 'uppercase', fontSize: '0.72rem', display: 'block', mb: 1.5 }}>
             My Story
           </Typography>
           <Typography id="story-heading" variant="h2"
-            sx={{ fontSize: { xs: '1.35rem', md: '1.65rem' }, color: '#111827', fontWeight: 700, letterSpacing: '-0.03em', mb: 1 }}>
+            sx={{ fontSize: { xs: '1.2rem', md: '1.65rem' }, color: '#111827', fontWeight: 700, letterSpacing: '-0.03em', mb: 1 }}>
             이야기
           </Typography>
-          <Box sx={{ width: 32, height: '2px', bgcolor: '#FF7A00', borderRadius: 1, mb: { xs: 6, md: 8 } }} aria-hidden="true" />
+          <Box sx={{ width: 32, height: '2px', bgcolor: '#FF7A00', borderRadius: 1, mb: { xs: 4, md: 8 } }} aria-hidden="true" />
 
           <Box sx={{ borderBottom: '1px solid #E5E7EB' }}>
             <Tabs
@@ -669,13 +674,13 @@ const AboutPage = () => {
       </Box>
 
       {/* ── 5. 하단 인용구 ── */}
-      <Box sx={{ bgcolor: '#111827', py: { xs: 8, md: 12 }, px: { xs: 4, sm: 6, md: 10 }, textAlign: 'center' }}>
+      <Box sx={{ bgcolor: '#111827', py: { xs: 6, md: 12 }, px: { xs: 2.5, sm: 6, md: 10 }, textAlign: 'center' }}>
         <Box sx={{ maxWidth: 680, mx: 'auto' }}>
           <Typography sx={{ color: 'rgba(255,255,255,0.15)', fontSize: '3rem', lineHeight: 1, mb: 2, fontFamily: 'Georgia, serif' }} aria-hidden="true">
             "
           </Typography>
           <Typography component="blockquote"
-            sx={{ color: 'rgba(255,255,255,0.9)', fontSize: { xs: '1.05rem', md: '1.25rem' }, fontWeight: 500, lineHeight: 1.85, letterSpacing: '-0.01em', wordBreak: 'keep-all', mb: 3.5, m: 0 }}>
+            sx={{ color: 'rgba(255,255,255,0.9)', fontSize: { xs: '0.95rem', md: '1.25rem' }, fontWeight: 500, lineHeight: 1.85, letterSpacing: '-0.01em', wordBreak: 'keep-all', mb: 3.5, m: 0 }}>
             보기 좋은 디자인이 아닌,<br />
             사용자 문제를 해결하는 설계 중심의 디자이너
           </Typography>
