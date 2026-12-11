@@ -293,7 +293,7 @@ const HomePage = () => {
           >
             {[
               '탄탄한 기획 위에 감각적인 인터페이스를 만드는 디자이너 황혜경입니다.',
-              '사용하기 쉽고, 대중의 기억에 강하게 남을 UX/UI 디자인을 합니다.',
+              '웹디자인부터 UX/UI, 상세페이지·카드뉴스까지 사용하기 쉽고 기억에 남는 디자인을 합니다.',
               '즐거운 마음으로 누구나 끊임없이 찾을 가치를 오늘도 만들어가고자 합니다.',
             ].map((line, i) => (
               <Typography
@@ -457,7 +457,7 @@ const HomePage = () => {
                   </Typography>
                 )}
                 <Typography variant="body1"
-                  sx={{ color: 'text.secondary', lineHeight: 1.9, wordBreak: 'keep-all' }}>
+                  sx={{ color: 'text.secondary', lineHeight: 1.9, wordBreak: 'keep-all', whiteSpace: 'pre-line' }}>
                   {sec.summary}
                 </Typography>
               </Box>

@@ -322,14 +322,15 @@ const AboutPage = () => {
 
             {/* 자기소개 */}
             <Typography sx={{ color: '#374151', fontSize: { xs: '0.88rem', md: '0.975rem' }, lineHeight: 1.9, mb: 4, wordBreak: 'keep-all', letterSpacing: '-0.005em' }}>
-              사용하기 쉽고 기억에 오래 남을 UX/UI를 만듭니다.<br />
+              웹디자인부터 UX/UI, 상세페이지·카드뉴스까지<br />
+              사용하기 쉽고 기억에 오래 남을 디자인을 만듭니다.<br />
               사용자가 불편을 느끼는 지점을 먼저 파악하고,<br />
               데이터와 공감을 바탕으로 문제를 해결하는 설계를 지향합니다.
             </Typography>
 
             {/* 역량 뱃지 */}
             <Box sx={{ display: 'flex', gap: 1, flexWrap: 'wrap', mb: 4.5 }}>
-              {['UX Research', 'UI Design', 'Prototyping', 'Wireframing'].map(tag => (
+              {['Web Design', 'UX Research', 'UI Design', 'Prototyping', 'Editorial Design'].map(tag => (
                 <Box key={tag}
                   sx={{
                     px: 1.8, py: 0.7,
@@ -676,7 +677,7 @@ const AboutPage = () => {
           <Typography component="blockquote"
             sx={{ color: 'rgba(255,255,255,0.9)', fontSize: { xs: '1.05rem', md: '1.25rem' }, fontWeight: 500, lineHeight: 1.85, letterSpacing: '-0.01em', wordBreak: 'keep-all', mb: 3.5, m: 0 }}>
             보기 좋은 디자인이 아닌,<br />
-            사용자 문제를 해결하는 설계 중심의 UX/UI 디자이너
+            사용자 문제를 해결하는 설계 중심의 디자이너
           </Typography>
           <Typography component="cite"
             sx={{ color: 'rgba(255,255,255,0.3)', fontSize: '0.8rem', letterSpacing: '0.1em', textTransform: 'uppercase', mt: 3.5, display: 'block' }}>
