@@ -83,6 +83,9 @@ const ProjectCard = ({ project }) => (
 )
 
 /* ── 작업물 목록 페이지 ── */
+/* 작업물이 하나라도 있는 카테고리만 (숨긴 작업물만 있는 카테고리는 버튼도 숨김) */
+const ACTIVE_CATEGORIES = CATEGORY_ORDER.filter(c => PROJECTS.some(p => p.category === c))
+
 /* ── 카테고리 버튼 줄 — 전체 + 카테고리 순서대로 ── */
 const CategoryFilter = ({ selected, onSelect }) => (
   <Box
@@ -90,7 +93,7 @@ const CategoryFilter = ({ selected, onSelect }) => (
     aria-label="카테고리"
     sx={{ display: 'flex', flexWrap: 'wrap', gap: 1, mb: { xs: 5, md: 7 } }}
   >
-    {[{ key: 'ALL', label: '전체' }, ...CATEGORY_ORDER.map(key => ({ key, label: CATEGORY_LABELS[key] }))].map(({ key, label }) => {
+    {[{ key: 'ALL', label: '전체' }, ...ACTIVE_CATEGORIES.map(key => ({ key, label: CATEGORY_LABELS[key] }))].map(({ key, label }) => {
       const active = selected === key
       return (
         <Box
@@ -124,7 +127,7 @@ const ProjectsPage = () => {
   /* 선택한 카테고리를 주소(?category=)에 남겨서 뒤로 가기 해도 유지 */
   const [searchParams, setSearchParams] = useSearchParams()
   const param = searchParams.get('category')
-  const selected = CATEGORY_ORDER.includes(param) ? param : 'ALL'
+  const selected = ACTIVE_CATEGORIES.includes(param) ? param : 'ALL'
   const handleSelect = key => setSearchParams(key === 'ALL' ? {} : { category: key }, { replace: true })
 
   const groupedProjects = CATEGORY_ORDER.filter(c => selected === 'ALL' || c === selected).reduce((acc, category) => {
