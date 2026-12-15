@@ -2,6 +2,7 @@ import { Routes, Route } from 'react-router-dom'
 import Box from '@mui/material/Box'
 import NavBar from './components/NavBar/NavBar'
 import ScrollToTop from './components/ScrollToTop'
+import ScrollButtons from './components/ScrollButtons'
 import HomePage from './pages/HomePage'
 import AboutPage from './pages/AboutPage'
 import ProjectsPage from './pages/ProjectsPage'
@@ -23,6 +24,7 @@ const App = () => {
             <Route path="/projects/:slug" element={<ProjectDetailPage />} />
           </Routes>
         </Box>
+        <ScrollButtons />
       </Box>
     </PortfolioProvider>
   )

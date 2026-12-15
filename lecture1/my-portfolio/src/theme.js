@@ -42,7 +42,7 @@ const theme = createTheme({
     h1: { fontWeight: 700, color: '#111827', lineHeight: 1.2 },
     h2: { fontWeight: 700, color: '#111827', lineHeight: 1.25 },
     h3: { fontWeight: 600, color: '#111827', lineHeight: 1.35 },
-    body1: { fontWeight: 400, color: '#374151', lineHeight: 1.75 },
+    body1: { fontWeight: 400, color: '#374151', lineHeight: 1.75, fontSize: '1.0625rem' },
     body2: { fontWeight: 400, color: '#6B7280', lineHeight: 1.6 },
     caption: { fontWeight: 400, color: '#6B7280', lineHeight: 1.5 },
     button: { fontWeight: 600, textTransform: 'none' },
@@ -128,4 +128,17 @@ const theme = createTheme({
   },
 })
 
+/* 제목 위 작은 영문(Portfolio, About Me …) — 로고 "kyoung"과 같은 세리프 이탤릭 */
+export const EYEBROW_SX = {
+  fontFamily: '"Cormorant Garamond", serif',
+  fontStyle: 'italic',
+  fontWeight: 600,
+  fontSize: { xs: '1.2rem', md: '1.45rem' },
+  letterSpacing: '0.01em',
+  lineHeight: 1.2,
+}
+
+/* ── 사이트 공통 그리드 (8px 단위) ──
+   콘텐츠 폭 1200px · 좌우 여백 20/40/64px → 1440 화면에서 모든 페이지가 왼쪽 120px 선에서 시작
+   섹션 위아래 64/96/120px · 영문 소제목→제목 8px · 제목→내용 32/56px */
 export default theme

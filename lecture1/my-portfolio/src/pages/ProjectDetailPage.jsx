@@ -5,6 +5,7 @@ import Button from '@mui/material/Button'
 import ArrowBackIcon from '@mui/icons-material/ArrowBack'
 import OpenInNewIcon from '@mui/icons-material/OpenInNew'
 
+import FloatingProjectNav from '../components/FloatingProjectNav'
 import { PROJECTS, getProjectBySlug } from '../data/projects'
 
 /* 작업 이미지가 놓이는 가운데 열의 최대 너비 */
@@ -31,32 +32,6 @@ const StackImage = ({ src, size, alt, eager }) => (
   />
 )
 
-/* ── 이전 / 다음 작업물 이동 ── */
-const PrevNextNav = ({ prev, next }) => (
-  <Box sx={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: { xs: 1.5, md: 2 } }}>
-    {[{ p: prev, label: '이전 작업물', align: 'left' }, { p: next, label: '다음 작업물', align: 'right' }].map(({ p, label, align }) => (
-      <Box
-        key={label}
-        component={Link}
-        to={`/projects/${p.slug}`}
-        sx={{
-          display: 'block', textAlign: align, textDecoration: 'none',
-          p: { xs: 2, md: 3 }, borderRadius: 3, border: '1px solid #E5E7EB',
-          transition: 'border-color 0.2s ease, box-shadow 0.2s ease',
-          '&:hover': { borderColor: 'primary.main', boxShadow: '0 8px 24px rgba(0,0,0,0.06)' },
-        }}
-      >
-        <Typography sx={{ fontSize: '0.72rem', color: '#9CA3AF', mb: 0.5 }}>
-          {align === 'left' ? '← ' : ''}{label}{align === 'right' ? ' →' : ''}
-        </Typography>
-        <Typography sx={{ fontWeight: 700, color: '#111827', fontSize: { xs: '0.9rem', md: '1rem' }, wordBreak: 'keep-all' }}>
-          {p.title}
-        </Typography>
-      </Box>
-    ))}
-  </Box>
-)
-
 /* ── 상세 페이지 ── */
 const ProjectDetailPage = () => {
   const { slug } = useParams()
@@ -74,10 +49,16 @@ const ProjectDetailPage = () => {
     project.detailImage && { src: project.detailImage, size: project.detailImageSize },
   ].filter(Boolean)
 
+  /* 화면에 실제로 보이는 이미지 폭(가장 넓은 이미지, 최대 COLUMN) — 떠 있는 화살표 위치 기준 */
+  const contentWidth = Math.min(COLUMN, Math.max(...images.map(({ size }) => size?.[0] || COLUMN)))
+
   return (
     <Box>
+      {/* 스크롤 중에도 항상 보이는 이전 / 다음 버튼 */}
+      <FloatingProjectNav prev={prev} next={next} contentWidth={contentWidth} />
+
       {/* 제목 */}
-      <Box sx={{ maxWidth: COLUMN, mx: 'auto', px: { xs: 2.5, sm: 4, md: 6 }, pt: { xs: 4, md: 6 }, pb: { xs: 3, md: 4 }, boxSizing: 'content-box' }}>
+      <Box sx={{ maxWidth: 1200, mx: 'auto', px: { xs: 2.5, sm: 5, md: 8 }, pt: { xs: 4, md: 6 }, pb: { xs: 4, md: 5 }, boxSizing: 'content-box' }}>
         <Button
           component={Link}
           to="/projects"
@@ -112,15 +93,8 @@ const ProjectDetailPage = () => {
         ))}
       </Box>
 
-      {/* 하단 이동 */}
-      <Box sx={{ maxWidth: 1100, mx: 'auto', px: { xs: 2.5, sm: 4, md: 6 }, pt: { xs: 6, md: 10 }, pb: { xs: 8, md: 12 } }}>
-        <PrevNextNav prev={prev} next={next} />
-        <Box sx={{ textAlign: 'center', mt: { xs: 4, md: 5 } }}>
-          <Button component={Link} to="/projects" variant="contained" sx={{ px: 4, py: 1.2, borderRadius: 2, fontWeight: 700 }}>
-            목록으로
-          </Button>
-        </Box>
-      </Box>
+      {/* 마지막 이미지 아래 여백 (모바일은 아래 모서리 화살표에 가리지 않도록 조금 더) */}
+      <Box sx={{ height: { xs: 96, md: 120 } }} />
     </Box>
   )
 }

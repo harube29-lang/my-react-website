@@ -29,7 +29,7 @@ const NavBar = () => {
 
   return (
     <AppBar position="sticky" elevation={0}>
-      <Toolbar sx={{ maxWidth: 1280, width: '100%', mx: 'auto', px: { xs: 4, md: 8 }, minHeight: { xs: 72, md: 96 }, py: { xs: 1.5, md: 2 } }}>
+      <Toolbar sx={{ maxWidth: 1200 + 128, width: '100%', mx: 'auto', px: { xs: 2.5, sm: 5, md: 8 }, minHeight: { xs: 72, md: 96 }, py: { xs: 1.5, md: 2 } }}>
         <Typography
           variant="h6"
           component={Link}

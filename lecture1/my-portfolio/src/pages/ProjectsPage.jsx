@@ -3,6 +3,7 @@ import Box from '@mui/material/Box'
 import Typography from '@mui/material/Typography'
 
 import { PROJECTS, CATEGORY_STYLES, CATEGORY_ORDER, CATEGORY_LABELS } from '../data/projects'
+import { EYEBROW_SX } from '../theme'
 
 /* ── 프로젝트 카드 — 카드 전체를 누르면 상세 페이지(/projects/:slug)로 이동 ── */
 const ProjectCard = ({ project }) => (
@@ -64,7 +65,7 @@ const ProjectCard = ({ project }) => (
             px: 1.2, py: 0.3, borderRadius: 1,
             bgcolor: 'rgba(255,122,0,0.08)',
             color: 'primary.main',
-            fontSize: '0.68rem', fontWeight: 700,
+            fontSize: '0.72rem', fontWeight: 700,
             whiteSpace: 'nowrap',
             mb: 0.8,
           }}
@@ -74,7 +75,7 @@ const ProjectCard = ({ project }) => (
       )}
       <Typography
         variant="subtitle1"
-        sx={{ fontWeight: 700, fontSize: { xs: '0.82rem', md: '0.95rem' }, color: '#111827', lineHeight: 1.35, wordBreak: 'keep-all' }}
+        sx={{ fontWeight: 700, fontSize: { xs: '0.88rem', md: '1.05rem' }, color: '#111827', lineHeight: 1.35, wordBreak: 'keep-all' }}
       >
         {project.title}
       </Typography>
@@ -110,7 +111,7 @@ const CategoryFilter = ({ selected, onSelect }) => (
             borderColor: active ? 'primary.main' : '#E5E7EB',
             bgcolor: active ? 'primary.main' : '#fff',
             color: active ? '#fff' : '#4B5563',
-            fontSize: { xs: '0.8rem', md: '0.9rem' }, fontWeight: 600, fontFamily: 'inherit',
+            fontSize: { xs: '0.85rem', md: '0.95rem' }, fontWeight: 600, fontFamily: 'inherit',
             cursor: 'pointer',
             transition: 'all 0.2s ease',
             '&:hover': { borderColor: 'primary.main', color: active ? '#fff' : 'primary.main' },
@@ -137,20 +138,19 @@ const ProjectsPage = () => {
   }, [])
 
   return (
-    <Box sx={{ maxWidth: 1680, mx: 'auto', px: { xs: 2.5, sm: 4, md: 6 }, py: { xs: 6, sm: 8, md: 12 } }}>
+    <Box sx={{ maxWidth: 1200, mx: 'auto', px: { xs: 2.5, sm: 5, md: 8 }, py: { xs: 8, sm: 12, md: 15 }, boxSizing: 'content-box' }}>
 
       {/* 헤더 */}
       <Typography
         variant="caption"
-        sx={{ color: 'primary.main', fontWeight: 700, letterSpacing: '0.16em', textTransform: 'uppercase', display: 'block', mb: 1, fontSize: '0.72rem' }}
+        sx={{ color: 'primary.main', ...EYEBROW_SX, display: 'block', mb: 1 }}
       >
         Portfolio
       </Typography>
-      <Typography variant="h1" sx={{ fontSize: { xs: '1.8rem', sm: '2.2rem', md: '2.5rem' }, mb: 1, wordBreak: 'keep-all', color: '#111827' }}>
+      <Typography variant="h1" sx={{ fontSize: { xs: '2rem', sm: '2.5rem', md: '3rem' }, mb: 2, wordBreak: 'keep-all', color: '#111827' }}>
         작업물
       </Typography>
-      <Box sx={{ width: 48, height: 3, background: 'linear-gradient(90deg, #FF7A00, #F04438)', borderRadius: 1, mb: 2 }} />
-      <Typography variant="body1" color="text.secondary" sx={{ mb: { xs: 6, md: 8 }, wordBreak: 'keep-all' }}>
+      <Typography variant="body1" color="text.secondary" sx={{ mb: { xs: 4, md: 7 }, wordBreak: 'keep-all' }}>
         직접 기획하고 디자인한 작업물들을 소개합니다.
       </Typography>
 
@@ -174,7 +174,7 @@ const ProjectsPage = () => {
             {/* 섹션 헤더 */}
             <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.2, mb: { xs: 3, md: 4 } }}>
               <Box sx={{ width: 8, height: 8, borderRadius: '50%', bgcolor: style.color }} aria-hidden="true" />
-              <Typography sx={{ fontSize: { xs: '0.85rem', md: '0.9rem' }, fontWeight: 700, color: style.color, letterSpacing: '0.12em', textTransform: 'uppercase' }}>
+              <Typography sx={{ fontSize: { xs: '0.9rem', md: '1rem' }, fontWeight: 700, color: style.color, letterSpacing: '0.12em', textTransform: 'uppercase' }}>
                 {category}
               </Typography>
               <Box sx={{ flex: 1, height: '1px', bgcolor: '#F3F4F6' }} />

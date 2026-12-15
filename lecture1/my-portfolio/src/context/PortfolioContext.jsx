@@ -5,6 +5,7 @@ import {
   SiNodedotjs, SiPython, SiGit, SiMongodb,
 } from 'react-icons/si'
 import { DiPhotoshop, DiIllustrator } from 'react-icons/di'
+import { LuSparkles } from 'react-icons/lu'
 import profileImg from '../assets/profile.png'
 
 /* ════════════════════════════════════════
@@ -16,19 +17,21 @@ export const CATEGORY_COLORS = {
   Design:    '#EC4899',
   Backend:   '#10B981',
   Tool:      '#F59E0B',
+  AI:        '#7C3AED',
 }
 
 /* ════════════════════════════════════════
    기본 스킬 (5종)
 ════════════════════════════════════════ */
 const DEFAULT_SKILLS = [
-  { id: 1, Icon: SiHtml5,       name: 'HTML',        level: 65, category: 'Frontend',  desc: '웹 페이지 구조를 정의하는 마크업 언어' },
-  { id: 2, Icon: SiCss,         name: 'CSS',         level: 65, category: 'Frontend',  desc: '시각적 스타일링과 반응형 레이아웃 구현' },
-  { id: 3, Icon: SiJavascript,  name: 'JavaScript',  level: 35, category: 'Frontend',  desc: '동적 인터랙션과 비동기 처리 구현' },
-  { id: 4, Icon: SiReact,       name: 'React',       level: 40, category: 'Framework', desc: '컴포넌트 기반 SPA 개발' },
-  { id: 5, Icon: SiFigma,       name: 'Figma',       level: 75, category: 'Design',    desc: 'UI/UX 디자인 및 프로토타이핑 툴' },
-  { id: 6, Icon: DiPhotoshop,   name: 'Photoshop',   level: 75, category: 'Design',    desc: '이미지 보정 및 그래픽 편집 툴' },
-  { id: 7, Icon: DiIllustrator, name: 'Illustrator', level: 75, category: 'Design',    desc: '벡터 기반 그래픽 및 아이콘 제작 툴' },
+  { id: 1, Icon: SiHtml5,       name: 'HTML',        level: 65, category: 'Frontend',  desc: '웹 페이지 구조를 정의하는 마크업 언어', use: '시맨틱 마크업으로 웹 페이지 구조 작성' },
+  { id: 2, Icon: SiCss,         name: 'CSS',         level: 65, category: 'Frontend',  desc: '시각적 스타일링과 반응형 레이아웃 구현', use: '반응형 레이아웃과 스타일링 구현' },
+  { id: 3, Icon: SiJavascript,  name: 'JavaScript',  level: 35, category: 'Frontend',  desc: '동적 인터랙션과 비동기 처리 구현', use: '기본적인 화면 인터랙션 구현' },
+  { id: 4, Icon: SiReact,       name: 'React',       level: 40, category: 'Framework', desc: '컴포넌트 기반 SPA 개발', use: '이 포트폴리오 사이트를 직접 기획·제작' },
+  { id: 5, Icon: SiFigma,       name: 'Figma',       level: 75, category: 'Design',    desc: 'UI/UX 디자인 및 프로토타이핑 툴', use: '웹사이트·상세페이지 시안 설계와 화면 디자인' },
+  { id: 6, Icon: DiPhotoshop,   name: 'Photoshop',   level: 75, category: 'Design',    desc: '이미지 보정 및 그래픽 편집 툴', use: '이미지 보정·합성, 배너·상세페이지 비주얼 제작' },
+  { id: 7, Icon: DiIllustrator, name: 'Illustrator', level: 75, category: 'Design',    desc: '벡터 기반 그래픽 및 아이콘 제작 툴', use: '아이콘·로고 등 벡터 그래픽 제작' },
+  { id: 8, Icon: LuSparkles,    name: '바이브 코딩', level: 50, category: 'AI',        desc: 'AI와 대화하며 코드를 만드는 개발 방식', use: 'AI와 대화하며 기획부터 배포까지 웹사이트 구현 (넷플릭스st OTT, 이 포트폴리오)' },
 ]
 
 /* ════════════════════════════════════════
@@ -76,16 +79,9 @@ export const DEFAULT_SECTIONS = [
     title: '디자인 철학',
     showInHome: true,
     content: [
-      '미적 완성도를 중요하게 여기지만, 디자인 과정에서는 항상 유니버설 디자인 관점을 우선적으로 검토해 왔습니다. 특정한 시각적 표현보다 **다양한 사용자가 직관적으로 이해하고 접근할 수 있는 경험 설계**를 더 중요하게 생각합니다.',
-      '결국 **좋은 디자인은 심미성과 사용성의 균형** 위에서, 누구에게나 일관된 경험을 제공하는 것이라고 믿습니다.',
-    ],
-  },
-  {
-    id: 'personal',
-    title: '개인적인 이야기',
-    showInHome: false,
-    content: [
-      '특별한 취미를 두기보다는, 비교적 섬세하게 사용 경험을 관찰하는 편입니다. 앱을 사용하면서 **불편한 요소나 비효율적인 흐름이 있으면 자연스럽게 인지**하고, 필요할 경우 개선 방향을 고민하거나 의견을 전달하기도 합니다.',
+      '미적 완성도만큼이나 **사용자가 디자인을 어떻게 경험하는지**를 중요하게 생각합니다. 평소 앱을 사용하면서 불편하거나 비효율적인 흐름을 발견하면 자연스럽게 개선할 부분을 고민하곤 합니다.',
+      '이러한 관심은 디자인을 할 때도 이어져, 특정한 시각적 표현에 치우치기보다 **다양한 사용자가 직관적으로 이해하고 편리하게 이용할 수 있는지**를 먼저 살펴봅니다.',
+      '결국 좋은 디자인은 **심미성과 사용성의 균형**을 바탕으로, 누구나 자연스럽고 일관된 경험을 할 수 있도록 만드는 것이라고 생각합니다.',
     ],
   },
   {
