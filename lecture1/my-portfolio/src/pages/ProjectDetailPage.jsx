@@ -4,6 +4,8 @@ import Typography from '@mui/material/Typography'
 import Button from '@mui/material/Button'
 import ArrowBackIcon from '@mui/icons-material/ArrowBack'
 import OpenInNewIcon from '@mui/icons-material/OpenInNew'
+import ChevronLeftIcon from '@mui/icons-material/ChevronLeft'
+import ChevronRightIcon from '@mui/icons-material/ChevronRight'
 
 import FloatingProjectNav from '../components/FloatingProjectNav'
 import { PROJECTS, getProjectBySlug } from '../data/projects'
@@ -30,6 +32,39 @@ const StackImage = ({ src, size, alt, eager }) => (
       mx: 'auto',
     }}
   />
+)
+
+/* ── 모바일 전용: 페이지 끝 이전 / 다음 작업물 카드 (PC는 좌우 떠 있는 화살표) ── */
+const NavCard = ({ project, isPrev }) => (
+  <Box
+    component={Link}
+    to={`/projects/${project.slug}`}
+    sx={{
+      display: 'block', minWidth: 0, textDecoration: 'none', color: 'inherit',
+      bgcolor: '#fff', border: '1px solid #E5E7EB', borderRadius: 3, overflow: 'hidden',
+      '&:active': { borderColor: 'primary.main' },
+    }}
+  >
+    <Box component="img" src={project.thumbnail} alt="" loading="lazy"
+      sx={{ display: 'block', width: '100%', aspectRatio: '4 / 3', objectFit: 'cover', bgcolor: '#F3F4F6' }} />
+    <Box sx={{ p: 1.75, textAlign: isPrev ? 'left' : 'right' }}>
+      <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: isPrev ? 'flex-start' : 'flex-end', color: '#9CA3AF', fontSize: '0.75rem', fontWeight: 600, mb: 0.5 }}>
+        {isPrev && <ChevronLeftIcon sx={{ fontSize: 18, ml: -0.5 }} />}
+        {isPrev ? '이전 작업물' : '다음 작업물'}
+        {!isPrev && <ChevronRightIcon sx={{ fontSize: 18, mr: -0.5 }} />}
+      </Box>
+      <Typography sx={{ fontSize: '0.95rem', fontWeight: 700, color: '#111827', lineHeight: 1.35 }}>
+        {project.title}
+      </Typography>
+    </Box>
+  </Box>
+)
+
+const MobileProjectNav = ({ prev, next }) => (
+  <Box sx={{ display: { xs: 'grid', md: 'none' }, gridTemplateColumns: '1fr 1fr', gap: 1.5, px: 2.5, pt: 5, pb: 10 }}>
+    <NavCard project={prev} isPrev />
+    <NavCard project={next} />
+  </Box>
 )
 
 /* ── 상세 페이지 ── */
@@ -93,8 +128,11 @@ const ProjectDetailPage = () => {
         ))}
       </Box>
 
-      {/* 마지막 이미지 아래 여백 (모바일은 아래 모서리 화살표에 가리지 않도록 조금 더) */}
-      <Box sx={{ height: { xs: 96, md: 120 } }} />
+      {/* 모바일: 이전 / 다음 작업물 카드 */}
+      <MobileProjectNav prev={prev} next={next} />
+
+      {/* PC: 마지막 이미지 아래 여백 */}
+      <Box sx={{ display: { xs: 'none', md: 'block' }, height: 120 }} />
     </Box>
   )
 }

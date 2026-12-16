@@ -7,7 +7,7 @@ import ChevronRightIcon from '@mui/icons-material/ChevronRight'
 /* ── 화면에 고정되는 이전 / 다음 작업물 버튼 ──
    스크롤 위치와 상관없이 항상 보임
    - PC: 화면 좌우 가운데, 마우스를 올리면 작업물 이름이 펼쳐짐
-   - 모바일: 화면 아래 가운데에 두 버튼을 나란히 (오른쪽 아래 ↑ 버튼과 겹치지 않게) */
+   - 모바일: 숨김 (대신 페이지 끝의 이전/다음 카드 — ProjectDetailPage의 MobileProjectNav) */
 const FloatingButton = ({ project, side, contentWidth }) => {
   const isPrev = side === 'left'
   const Icon = isPrev ? ChevronLeftIcon : ChevronRightIcon
@@ -21,15 +21,14 @@ const FloatingButton = ({ project, side, contentWidth }) => {
         position: 'fixed',
         zIndex: 1100,
         /* PC: 작업 이미지 가장자리에서 28px 바깥 (화면이 좁으면 화면 끝 20px) */
-        [side]: { xs: 'calc(50% - 48px)', md: `max(20px, calc(50% - ${contentWidth / 2}px - 80px))` },
-        top: { xs: 'auto', md: '50%' },
-        bottom: { xs: 16, md: 'auto' },
-        transform: { md: 'translateY(-50%)' },
-        display: 'flex',
+        [side]: `max(20px, calc(50% - ${contentWidth / 2}px - 80px))`,
+        top: '50%',
+        transform: 'translateY(-50%)',
+        display: { xs: 'none', md: 'flex' },
         flexDirection: isPrev ? 'row' : 'row-reverse',
         alignItems: 'center',
-        height: { xs: 44, md: 52 },
-        minWidth: { xs: 44, md: 52 },
+        height: 52,
+        minWidth: 52,
         borderRadius: 999,
         bgcolor: 'rgba(255,255,255,0.92)',
         backdropFilter: 'blur(6px)',
@@ -46,7 +45,7 @@ const FloatingButton = ({ project, side, contentWidth }) => {
         },
       }}
     >
-      <Box sx={{ width: { xs: 42, md: 50 }, flexShrink: 0, display: 'flex', justifyContent: 'center' }}>
+      <Box sx={{ width: 50, flexShrink: 0, display: 'flex', justifyContent: 'center' }}>
         <Icon />
       </Box>
       <Box className="navLabel" sx={{ whiteSpace: 'nowrap', textAlign: isPrev ? 'left' : 'right' }}>
