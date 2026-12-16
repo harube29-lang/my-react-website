@@ -101,7 +101,7 @@ const ContactInfo = () => (
       rel="noopener noreferrer"
       sx={{
         display: 'none',
-        flex: '0 1 auto',
+        flex: { xs: '1 1 100%', sm: '0 1 auto' },
         display: 'flex',
         alignItems: 'center',
         gap: 2,

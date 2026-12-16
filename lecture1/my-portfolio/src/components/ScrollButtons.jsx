@@ -5,10 +5,11 @@ import KeyboardArrowUpIcon from '@mui/icons-material/KeyboardArrowUp'
 import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown'
 
 /* ── 모든 페이지 오른쪽 아래: 맨 위로 / 맨 아래로 버튼 ──
-   맨 위에서는 ↑ 숨김, 맨 아래에서는 ↓ 숨김 */
+   맨 위에서는 ↑ 숨김, 맨 아래에서는 ↓ 숨김
+   모바일은 ↑만 (아래로는 손가락으로 내리면 되므로) */
 const EDGE = 120
 
-const RoundButton = ({ label, onClick, visible, children }) => (
+const RoundButton = ({ label, onClick, visible, hideOnMobile, children }) => (
   <Box
     component="button"
     type="button"
@@ -17,7 +18,7 @@ const RoundButton = ({ label, onClick, visible, children }) => (
     tabIndex={visible ? 0 : -1}
     sx={{
       width: { xs: 44, md: 48 }, height: { xs: 44, md: 48 },
-      display: 'flex', alignItems: 'center', justifyContent: 'center',
+      display: { xs: hideOnMobile ? 'none' : 'flex', md: 'flex' }, alignItems: 'center', justifyContent: 'center',
       borderRadius: '50%', cursor: 'pointer', p: 0,
       bgcolor: 'rgba(255,255,255,0.92)', backdropFilter: 'blur(6px)',
       border: '1px solid #E5E7EB', color: '#111827',
@@ -56,22 +57,19 @@ const ScrollButtons = () => {
     }
   }, [pathname])
 
-  /* 작업물 상세 페이지 모바일: 아래 모서리의 이전/다음 화살표 위로 비켜 줌 */
-  const isDetail = /^\/projects\/[^/]+/.test(pathname)
-
   return (
     <Box
       sx={{
         position: 'fixed', zIndex: 1100,
         right: { xs: 12, md: 24 },
-        bottom: { xs: isDetail ? 72 : 16, md: 24 },
+        bottom: { xs: 16, md: 24 },
         display: 'flex', flexDirection: 'column', gap: 1,
       }}
     >
       <RoundButton label="맨 위로" visible={!atTop} onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
         <KeyboardArrowUpIcon />
       </RoundButton>
-      <RoundButton label="맨 아래로" visible={!atBottom}
+      <RoundButton label="맨 아래로" visible={!atBottom} hideOnMobile
         onClick={() => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'smooth' })}>
         <KeyboardArrowDownIcon />
       </RoundButton>

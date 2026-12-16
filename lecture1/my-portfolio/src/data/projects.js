@@ -4,12 +4,8 @@ import thumbArvee    from '../assets/thumb_arvee.png'
 import detailArveeBody from '../assets/detail_arvee_body.webp'
 
 /* 파리크라상 — 파일 번호 순서대로 */
-import workParis0Overview  from '../assets/work_paris_0_overview.webp'
-import workParis1Home      from '../assets/work_paris_1_home.webp'
-import workParis2Brand     from '../assets/work_paris_2_brand.webp'
-import workParis3Product   from '../assets/work_paris_3_product.webp'
-import workParis4Order     from '../assets/work_paris_4_order.webp'
-import workParis5Community from '../assets/work_paris_5_community.webp'
+import workParisFull1     from '../assets/work_paris_full_1.webp'
+import workParisFull2     from '../assets/work_paris_full_2.webp'
 
 import workHospitalRenewal from '../assets/work_hospital_renewal.webp'
 import workArchiveFull     from '../assets/work_archive_full.webp'
@@ -101,12 +97,8 @@ const ALL_PROJECTS = [
     hero: heroParis,
     heroSize: [1920, 1114],
     workImages: [
-      { src: workParis0Overview, size: [1920, 960] },
-      { src: workParis1Home, size: [1920, 3907] },
-      { src: workParis2Brand, size: [1920, 3900] },
-      { src: workParis3Product, size: [1920, 5130] },
-      { src: workParis4Order, size: [1920, 3227] },
-      { src: workParis5Community, size: [1920, 2965] },
+      { src: workParisFull1, size: [1920, 10150] },
+      { src: workParisFull2, size: [1920, 10149] },
     ],
     siteUrl: 'https://pariscroissantorder.com/?NaPm=ct%3Dmtx5tqve%7Cci%3DER53e2ead2%2Dadfc%2D11f1%2Da9b8%2D6e3ae24fc82e%7Ctr%3Dbrnd%7Chk%3Dca62ee4eb5828d8b1dea8343e805e71e5f25f704%7Cnacn%3DdApsB0w7fawmA',
   },
