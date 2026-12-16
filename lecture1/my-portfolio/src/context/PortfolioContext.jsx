@@ -31,7 +31,7 @@ const DEFAULT_SKILLS = [
   { id: 5, Icon: SiFigma,       name: 'Figma',       level: 75, category: 'Design',    desc: 'UI/UX 디자인 및 프로토타이핑 툴', use: '웹사이트·상세페이지 시안 설계와 화면 디자인' },
   { id: 6, Icon: DiPhotoshop,   name: 'Photoshop',   level: 75, category: 'Design',    desc: '이미지 보정 및 그래픽 편집 툴', use: '이미지 보정·합성, 배너·상세페이지 비주얼 제작' },
   { id: 7, Icon: DiIllustrator, name: 'Illustrator', level: 75, category: 'Design',    desc: '벡터 기반 그래픽 및 아이콘 제작 툴', use: '아이콘·로고 등 벡터 그래픽 제작' },
-  { id: 8, Icon: LuSparkles,    name: '바이브 코딩', level: 50, category: 'AI',        desc: 'AI와 대화하며 코드를 만드는 개발 방식', use: 'AI와 대화하며 기획부터 배포까지 웹사이트 구현 (넷플릭스st OTT, 이 포트폴리오)' },
+  { id: 8, Icon: LuSparkles,    name: '바이브 코딩', level: 50, category: 'AI',        desc: 'AI와 대화하며 코드를 만드는 개발 방식', use: 'AI와 대화하며 기획부터 배포까지 웹사이트 구현 (OTT사이트 작업물 제작, 현재 포트폴리오 제작)' },
 ]
 
 /* ════════════════════════════════════════

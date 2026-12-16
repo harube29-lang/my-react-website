@@ -504,8 +504,11 @@ const HomePage = () => {
           <Box sx={{ gridArea: 'head', minWidth: 0, alignSelf: { xs: 'center', md: 'end' } }}>
             <Label>About Me</Label>
             <Typography variant="h2"
-              sx={{ fontSize: { xs: '1.6rem', sm: '2.3rem', md: '2.75rem' }, mb: { xs: 0, md: 4 }, wordBreak: 'keep-all' }}>
-              안녕하세요,<br />{basicInfo.name}입니다.
+              sx={{ fontSize: { xs: '1.2rem', sm: '1.7rem', md: '2.1rem' }, lineHeight: 1.45, mb: { xs: 0, md: 4 }, wordBreak: 'keep-all' }}>
+              고객과의 커뮤니케이션을 통해 니즈를 제대로 파악하고
+              {/* PC는 두 줄로 나눠 보이게, 모바일은 자연스럽게 줄바꿈 */}
+              <Box component="br" sx={{ display: { xs: 'none', md: 'block' } }} />
+              {' '}또렷하게 선명하게 표현하는 {basicInfo.name}입니다.
             </Typography>
           </Box>
 

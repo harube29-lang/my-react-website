@@ -204,7 +204,7 @@ const AboutPage = () => {
               About Me
             </Typography>
             <Typography variant="h1"
-              sx={{ color: '#111827', fontSize: { xs: '2rem', sm: '3.5rem', md: '4.2rem' }, fontWeight: 800, lineHeight: 1, letterSpacing: '-0.04em', mb: 1.5 }}>
+              sx={{ color: '#111827', fontSize: { xs: '2rem', sm: '2.5rem', md: '3rem' }, fontWeight: 700, lineHeight: 1, letterSpacing: '-0.04em', mb: 1.5 }}>
               {BASIC_INFO.name}
             </Typography>
             <Typography sx={{ color: '#FF7A00', fontSize: { xs: '1rem', md: '1.1rem' }, fontWeight: 600, mb: { xs: 3.5, md: 7.5 }, letterSpacing: '-0.01em' }}>
