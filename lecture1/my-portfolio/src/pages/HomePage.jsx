@@ -148,7 +148,8 @@ const HomePage = () => {
             mx: 'auto',
             px: { xs: 2.5, sm: 5, md: 8 },
             boxSizing: 'content-box',
-            width: '100%',
+            /* 여백(px)을 뺀 너비 — 100%로 두면 모바일에서 화면보다 넓어져 내용이 오른쪽으로 밀림 */
+            width: { xs: 'calc(100% - 40px)', sm: 'calc(100% - 80px)', md: 'calc(100% - 128px)' },
           }}
         >
           {/* 좌측 상단 소캡션 */}
