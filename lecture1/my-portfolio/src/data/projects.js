@@ -24,6 +24,7 @@ import heroArvee    from '../assets/hero_arvee.webp'
 import cardTmt1 from '../assets/card_tmt_1.webp'
 import bannerBungeo from '../assets/banner_bungeo.webp'
 import bannerJeju from '../assets/banner_jeju.webp'
+import bannerSafetyHook from '../assets/banner_safety_hook.webp'
 import cardTmt2 from '../assets/card_tmt_2.webp'
 import cardTmt3 from '../assets/card_tmt_3.webp'
 import cardYangji1 from '../assets/card_yangji_1.webp'
@@ -48,8 +49,9 @@ export const CATEGORY_STYLES = {
   'DETAIL PAGE':    { color: '#16A34A', bg: 'rgba(22,163,74,0.08)' },
   'CARD NEWS':      { color: '#E11D48', bg: 'rgba(225,29,72,0.08)' },
   'BANNER':         { color: '#B45309', bg: 'rgba(180,83,9,0.08)' },
+  'SAFETY CAMPAIGN': { color: '#1D4ED8', bg: 'rgba(29,78,216,0.08)' },
 }
-export const CATEGORY_ORDER = ['WEB DESIGN', 'DETAIL PAGE', 'CARD NEWS', 'BANNER', 'MOBILE DESIGN', 'AI VIBE CODING']
+export const CATEGORY_ORDER = ['WEB DESIGN', 'DETAIL PAGE', 'CARD NEWS', 'BANNER', 'SAFETY CAMPAIGN', 'MOBILE DESIGN', 'AI VIBE CODING']
 
 /* 작업물 페이지 상단 카테고리 버튼 이름 */
 export const CATEGORY_LABELS = {
@@ -57,6 +59,7 @@ export const CATEGORY_LABELS = {
   'DETAIL PAGE':    '상세페이지',
   'CARD NEWS':      '카드뉴스',
   'BANNER':         '배너',
+  'SAFETY CAMPAIGN': '안전 캠페인 홍보물 디자인 배너',
   'MOBILE DESIGN':  '모바일디자인',
   'AI VIBE CODING': '바이브 코딩',
 }
@@ -258,6 +261,18 @@ const ALL_PROJECTS = [
     thumbSize: [1920, 650],
     workImages: [
       { src: bannerJeju, size: [1920, 650] },
+    ],
+    siteUrl: '',
+  },
+  {
+    id: 14,
+    slug: 'safety-hook-banner',
+    title: '안전교육 - 안전고리 배너',
+    category: 'SAFETY CAMPAIGN',
+    thumbnail: bannerSafetyHook,
+    thumbSize: [4500, 900],
+    workImages: [
+      { src: bannerSafetyHook, size: [4500, 900] },
     ],
     siteUrl: '',
   },

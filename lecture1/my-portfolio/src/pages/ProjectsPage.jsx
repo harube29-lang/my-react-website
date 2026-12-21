@@ -184,7 +184,7 @@ const ProjectsPage = () => {
             <Box
               sx={{
                 display: 'grid',
-                gridTemplateColumns: category === 'BANNER'
+                gridTemplateColumns: (category === 'BANNER' || category === 'SAFETY CAMPAIGN')
                   ? { xs: '1fr', sm: 'repeat(2, 1fr)' }
                   : { xs: 'repeat(2, 1fr)', md: 'repeat(3, 1fr)', lg: 'repeat(5, 1fr)' },
                 gap: { xs: 1.5, md: 3 },
