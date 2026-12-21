@@ -51,7 +51,7 @@ export const CATEGORY_STYLES = {
   'BANNER':         { color: '#B45309', bg: 'rgba(180,83,9,0.08)' },
   'SAFETY CAMPAIGN': { color: '#1D4ED8', bg: 'rgba(29,78,216,0.08)' },
 }
-export const CATEGORY_ORDER = ['WEB DESIGN', 'DETAIL PAGE', 'CARD NEWS', 'BANNER', 'SAFETY CAMPAIGN', 'MOBILE DESIGN', 'AI VIBE CODING']
+export const CATEGORY_ORDER = ['WEB DESIGN', 'SAFETY CAMPAIGN', 'DETAIL PAGE', 'CARD NEWS', 'BANNER', 'MOBILE DESIGN', 'AI VIBE CODING']
 
 /* 작업물 페이지 상단 카테고리 버튼 이름 */
 export const CATEGORY_LABELS = {

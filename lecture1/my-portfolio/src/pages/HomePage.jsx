@@ -15,6 +15,7 @@ import thumbNatuur   from '../assets/hero_natuur.webp'
 import thumbHospital from '../assets/hero_uuh.webp'
 import thumbTmt      from '../assets/card_tmt_1.webp'
 import thumbHani     from '../assets/hero_hani.webp'
+import thumbSafety   from '../assets/banner_safety_hook.webp'
 import ContactSection from '../components/Contact/ContactSection'
 import { EYEBROW_SX } from '../theme'
 import { usePortfolio, CATEGORY_COLORS } from '../context/PortfolioContext'
@@ -24,6 +25,7 @@ const CATEGORY_COLORS_PROJECT = {
   'AI VIBE CODING': '#C4B5FD',
   'CARD NEWS':      '#FDA4AF',
   'DETAIL PAGE':    '#86EFAC',
+  'SAFETY CAMPAIGN': '#93C5FD',
 }
 
 const HOME_PROJECTS = [
@@ -31,6 +33,8 @@ const HOME_PROJECTS = [
   { id: 2, slug: 'paris-croissant', title: '파리크라상',          category: 'WEB DESIGN',     badge: '리디자인', thumbnail: thumbParis    },
   { id: 3, slug: 'natuur', title: '나뚜루',              category: 'WEB DESIGN',     badge: '리디자인', thumbnail: thumbNatuur   },
   { id: 4, slug: 'uuh', title: '울산대학교병원',      category: 'WEB DESIGN',     badge: '리디자인', thumbnail: thumbHospital },
+  /* 가로로 긴 배너 — 두 칸을 합쳐 한 줄 전체, 배너 비율 그대로 (wide) */
+  { id: 7, slug: 'safety-hook-banner', title: '안전교육 - 안전고리 배너', category: 'SAFETY CAMPAIGN', thumbnail: thumbSafety, wide: true },
   { id: 6, slug: 'hani-orchard', title: '하니네 과수원', category: 'DETAIL PAGE', thumbnail: thumbHani },
   { id: 5, slug: 'tmt-pizza', title: '티엠티피자 시그니처 배너', category: 'CARD NEWS', thumbnail: thumbTmt },
 ]
@@ -428,7 +432,8 @@ const HomePage = () => {
               sx={{
                 display: 'block',
                 position: 'relative',
-                paddingTop: '66%',
+                gridColumn: p.wide ? '1 / -1' : 'auto',
+                paddingTop: p.wide ? '20%' : '66%',
                 borderRadius: 3,
                 overflow: 'hidden',
                 border: '1px solid #E5E7EB',
@@ -460,7 +465,8 @@ const HomePage = () => {
                   alignItems: { xs: 'flex-start', sm: 'center' },
                   justifyContent: { xs: 'flex-end', sm: 'center' },
                   p: { xs: 1.2, sm: 0 },
-                  opacity: { xs: 1, sm: 0 },
+                  /* 가로 배너는 모바일에서 제목이 배너 글씨를 가려서 숨김 */
+                  opacity: { xs: p.wide ? 0 : 1, sm: 0 },
                   transition: 'opacity 0.3s ease',
                 }}
               >
