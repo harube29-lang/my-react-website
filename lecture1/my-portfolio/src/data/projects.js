@@ -26,8 +26,7 @@ import bannerBungeo from '../assets/banner_bungeo.webp'
 import bannerJeju from '../assets/banner_jeju.webp'
 import bannerSafetyHook from '../assets/banner_safety_hook.webp'
 import safetyEdu1 from '../assets/safety_edu_1.webp'
-import safetyEdu2 from '../assets/safety_edu_2.webp'
-import safetyEdu3 from '../assets/safety_edu_3.webp'
+import workSafetyEdu from '../assets/work_safety_edu.webp'
 import cardTmt2 from '../assets/card_tmt_2.webp'
 import cardTmt3 from '../assets/card_tmt_3.webp'
 import cardYangji1 from '../assets/card_yangji_1.webp'
@@ -282,15 +281,13 @@ const ALL_PROJECTS = [
   {
     id: 15,
     slug: 'safety-confined-space',
-    title: '안전교육 - 밀폐공간',
+    title: '안전교육 자료-밀폐공간',
     category: 'SAFETY CAMPAIGN',
     thumbnail: safetyEdu1,
     thumbSize: [1920, 1080],
-    /* 안전교육 자료 1 → 2 → 3 순서 */
+    /* 썸네일 = 표지(안전교육 자료 1), 상세 = 안전교육 자료 제작 작업물.svg 통째로 */
     workImages: [
-      { src: safetyEdu1, size: [1920, 1080] },
-      { src: safetyEdu2, size: [1920, 1080] },
-      { src: safetyEdu3, size: [1920, 1080] },
+      { src: workSafetyEdu, size: [1920, 4540] },
     ],
     siteUrl: '',
   },

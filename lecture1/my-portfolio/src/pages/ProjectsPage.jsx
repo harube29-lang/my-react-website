@@ -12,6 +12,8 @@ const ProjectCard = ({ project }) => (
     to={`/projects/${project.slug}`}
     sx={{
       display: 'flex',
+      /* 아주 긴 띠 배너(가로:세로 3 이상)는 한 줄을 통째로 */
+      gridColumn: project.thumbSize && project.thumbSize[0] / project.thumbSize[1] >= 3 ? '1 / -1' : 'auto',
       flexDirection: 'column',
       height: project.thumbSize ? 'auto' : '100%',
       borderRadius: 3,
