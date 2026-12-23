@@ -13,7 +13,7 @@ const ProjectCard = ({ project }) => (
     sx={{
       display: 'flex',
       flexDirection: 'column',
-      height: '100%',
+      height: project.thumbSize ? 'auto' : '100%',
       borderRadius: 3,
       overflow: 'hidden',
       border: '1px solid #E5E7EB',
@@ -188,6 +188,7 @@ const ProjectsPage = () => {
                   ? { xs: '1fr', sm: 'repeat(2, 1fr)' }
                   : { xs: 'repeat(2, 1fr)', md: 'repeat(3, 1fr)', lg: 'repeat(5, 1fr)' },
                 gap: { xs: 1.5, md: 3 },
+                alignItems: 'start',
               }}
             >
               {items.map(project => (

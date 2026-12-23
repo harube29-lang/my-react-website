@@ -25,6 +25,9 @@ import cardTmt1 from '../assets/card_tmt_1.webp'
 import bannerBungeo from '../assets/banner_bungeo.webp'
 import bannerJeju from '../assets/banner_jeju.webp'
 import bannerSafetyHook from '../assets/banner_safety_hook.webp'
+import safetyEdu1 from '../assets/safety_edu_1.webp'
+import safetyEdu2 from '../assets/safety_edu_2.webp'
+import safetyEdu3 from '../assets/safety_edu_3.webp'
 import cardTmt2 from '../assets/card_tmt_2.webp'
 import cardTmt3 from '../assets/card_tmt_3.webp'
 import cardYangji1 from '../assets/card_yangji_1.webp'
@@ -59,7 +62,7 @@ export const CATEGORY_LABELS = {
   'DETAIL PAGE':    '상세페이지',
   'CARD NEWS':      '카드뉴스',
   'BANNER':         '배너',
-  'SAFETY CAMPAIGN': '안전 캠페인 홍보물 디자인 배너',
+  'SAFETY CAMPAIGN': '안전교육자료',
   'MOBILE DESIGN':  '모바일디자인',
   'AI VIBE CODING': '바이브 코딩',
 }
@@ -273,6 +276,21 @@ const ALL_PROJECTS = [
     thumbSize: [4500, 900],
     workImages: [
       { src: bannerSafetyHook, size: [4500, 900] },
+    ],
+    siteUrl: '',
+  },
+  {
+    id: 15,
+    slug: 'safety-confined-space',
+    title: '안전교육 - 밀폐공간',
+    category: 'SAFETY CAMPAIGN',
+    thumbnail: safetyEdu1,
+    thumbSize: [1920, 1080],
+    /* 안전교육 자료 1 → 2 → 3 순서 */
+    workImages: [
+      { src: safetyEdu1, size: [1920, 1080] },
+      { src: safetyEdu2, size: [1920, 1080] },
+      { src: safetyEdu3, size: [1920, 1080] },
     ],
     siteUrl: '',
   },
