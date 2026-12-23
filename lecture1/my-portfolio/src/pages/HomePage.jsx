@@ -274,9 +274,9 @@ const HomePage = () => {
                 wordBreak: 'keep-all',
               }}
             >
-              웹사이트부터 상세페이지·배너까지 만드는{' '}
-              {/* 모바일은 '웹디자이너 황혜경입니다.'를 한 줄로 */}
-              <Box component="span" sx={{ display: { xs: 'block', sm: 'inline' } }}>웹디자이너 황혜경입니다.</Box>
+              웹사이트부터 상세페이지·배너·교육자료까지 만드는{' '}
+              {/* 모바일은 '디자이너 황혜경입니다.'를 한 줄로 */}
+              <Box component="span" sx={{ display: { xs: 'block', sm: 'inline' } }}>디자이너 황혜경입니다.</Box>
             </Typography>
 
             {/* CTA */}

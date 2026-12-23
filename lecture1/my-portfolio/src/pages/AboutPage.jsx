@@ -217,7 +217,7 @@ const AboutPage = () => {
 
             {/* 자기소개 */}
             <Typography sx={{ color: '#374151', fontSize: { xs: '0.95rem', md: '1.0625rem' }, lineHeight: 1.9, mb: 4, wordBreak: 'keep-all', letterSpacing: '-0.005em' }}>
-              웹디자인부터 UX/UI, 상세페이지·카드뉴스까지<br />
+              웹디자인부터 상세페이지·배너·카드뉴스·교육자료까지<br />
               사용하기 쉽고 기억에 오래 남을 디자인을 만듭니다.<br />
               사용자가 불편을 느끼는 지점을 먼저 파악하고,<br />
               데이터와 공감을 바탕으로 문제를 해결하는 설계를 지향합니다.

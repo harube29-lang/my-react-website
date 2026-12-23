@@ -55,7 +55,7 @@ export const BASIC_INFO = {
   education: '동명대학교',
   major:     '산업디자인전공',
   experience:'신입',
-  role:      '웹 · UX/UI 디자이너',
+  role:      '디자이너',
   photo:     profileImg,
 }
 
