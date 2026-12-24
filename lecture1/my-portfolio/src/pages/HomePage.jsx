@@ -260,9 +260,9 @@ const HomePage = () => {
                 mb: { xs: 1, md: 1.5 },
               }}
             >
-              보는 사람이{' '}
-              <Box component="span" sx={{ color: 'primary.main' }}>헤매지 않는</Box>
-              {' '}페이지를 만듭니다.
+              감각적으로 시선을 끌고,<br />
+              <Box component="span" sx={{ color: 'primary.main' }}>선명하게 전달하는</Box>
+              {' '}디자인을 만듭니다.
             </Typography>
             <Typography
               sx={{
